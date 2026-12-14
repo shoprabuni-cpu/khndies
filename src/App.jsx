@@ -237,6 +237,7 @@ export default function App() {
 
         <LookbookStage
           currency={currency}
+          looks={liveCatalog.lookbook}
           onAddToBag={addSingleItem}
           onAddMultipleToBag={addMultipleItems}
           onLockScroll={handleLockScroll}
@@ -273,7 +274,7 @@ export default function App() {
           onAddToBag={addSingleItem}
         />
 
-        <StudioReels onLockScroll={handleLockScroll} />
+        <StudioReels reels={liveCatalog.reels} onLockScroll={handleLockScroll} />
       </main>
 
       {/* High-Contrast Architectural Footer */}

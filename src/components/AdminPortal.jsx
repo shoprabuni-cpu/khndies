@@ -18,10 +18,14 @@ import {
   ExternalLink,
   Check,
   Calendar,
+  Sparkles,
+  Film,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { uploadProductMedia, DEFAULT_SETTINGS } from '../lib/storeSync';
+import { DEFAULT_SETTINGS } from '../lib/storeSync';
 import { buildWhatsAppUrl } from '../data/showroomData';
+import ProductEditorModal from './admin/ProductEditorModal';
+import { LookbookManager, VideosManager } from './admin/LookbookVideosPanel';
 
 const SECTIONS = [
   { key: 'all', label: 'ALL' },
@@ -70,11 +74,13 @@ export default function AdminPortal() {
   const [authBusy, setAuthBusy] = useState(false);
 
   // Dashboard tabs & data
-  const [tab, setTab] = useState('overview'); // 'overview' | 'orders' | 'fittings' | 'products' | 'settings'
+  const [tab, setTab] = useState('overview'); // 'overview' | 'orders' | 'fittings' | 'products' | 'lookbook' | 'videos' | 'settings'
   const [loadingData, setLoadingData] = useState(false);
   const [orders, setOrders] = useState([]);
   const [fittings, setFittings] = useState([]);
   const [products, setProducts] = useState([]);
+  const [looks, setLooks] = useState([]);
+  const [reels, setReels] = useState([]);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [toast, setToast] = useState('');
 
@@ -86,7 +92,6 @@ export default function AdminPortal() {
 
   // Modals
   const [editingProduct, setEditingProduct] = useState(null); // null | product object (new or existing)
-  const [uploadingImg, setUploadingImg] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
   const [newWalkinOpen, setNewWalkinOpen] = useState(false);
@@ -147,7 +152,7 @@ export default function AdminPortal() {
     if (!isAuthorizedAdmin) return;
     setLoadingData(true);
     try {
-      const [ordRes, fitRes, prodRes, setRes] = await Promise.all([
+      const [ordRes, fitRes, prodRes, setRes, lookRes, reelRes] = await Promise.all([
         supabase.from('orders').select('*').order('created_at', { ascending: false }),
         supabase
           .from('custom_orders')
@@ -160,12 +165,16 @@ export default function AdminPortal() {
           .order('section', { ascending: true })
           .order('sort_order', { ascending: true }),
         supabase.from('store_settings').select('*').eq('id', 1).maybeSingle(),
+        supabase.from('lookbook_looks').select('*').order('sort_order', { ascending: true }),
+        supabase.from('studio_reels').select('*').order('sort_order', { ascending: true }),
       ]);
 
       if (!ordRes.error && ordRes.data) setOrders(ordRes.data);
       if (!fitRes.error && fitRes.data) setFittings(fitRes.data);
       if (!prodRes.error && prodRes.data) setProducts(prodRes.data);
       if (!setRes.error && setRes.data) setSettings({ ...DEFAULT_SETTINGS, ...setRes.data });
+      if (!lookRes.error && lookRes.data) setLooks(lookRes.data);
+      if (!reelRes.error && reelRes.data) setReels(reelRes.data);
     } finally {
       setLoadingData(false);
     }
@@ -315,20 +324,6 @@ export default function AdminPortal() {
       is_active: true,
       sort_order: products.length + 1,
     });
-  };
-
-  const handleImageFileUpload = async (file, fieldName) => {
-    if (!file) return;
-    setUploadingImg(true);
-    try {
-      const publicUrl = await uploadProductMedia(file, editingProduct?.section || 'products');
-      setEditingProduct((prev) => ({ ...prev, [fieldName]: publicUrl }));
-      showToast('Image uploaded!');
-    } catch (err) {
-      showToast(`Upload failed: ${err.message}`);
-    } finally {
-      setUploadingImg(false);
-    }
   };
 
   const handleSaveProduct = async (e) => {
@@ -693,6 +688,8 @@ export default function AdminPortal() {
             { id: 'orders', label: `ORDERS (${orders.length})`, Icon: ShoppingBag },
             { id: 'fittings', label: `FITTINGS (${fittings.length})`, Icon: Scissors },
             { id: 'products', label: `PRODUCTS (${products.length})`, Icon: Package },
+            { id: 'lookbook', label: `LOOKBOOK (${looks.length})`, Icon: Sparkles },
+            { id: 'videos', label: `VIDEOS (${reels.length})`, Icon: Film },
             { id: 'settings', label: 'SETTINGS', Icon: Settings },
           ].map(({ id, label, Icon }) => (
             <button
@@ -1387,7 +1384,22 @@ export default function AdminPortal() {
           </div>
         )}
 
-        {/* ==================== TAB 5: STORE SETTINGS ==================== */}
+        {/* ==================== TAB 5: LOOKBOOK MANAGER ==================== */}
+        {tab === 'lookbook' && (
+          <LookbookManager
+            looks={looks}
+            setLooks={setLooks}
+            products={products}
+            onToast={showToast}
+          />
+        )}
+
+        {/* ==================== TAB 6: VIDEOS MANAGER ==================== */}
+        {tab === 'videos' && (
+          <VideosManager reels={reels} setReels={setReels} onToast={showToast} />
+        )}
+
+        {/* ==================== TAB 7: STORE SETTINGS ==================== */}
         {tab === 'settings' && (
           <form
             onSubmit={handleSaveSettings}
@@ -1552,202 +1564,15 @@ export default function AdminPortal() {
         )}
       </main>
 
-      {/* ==================== MODAL: ADD / EDIT PRODUCT ==================== */}
-      {editingProduct && (
-        <div
-          onClick={() => setEditingProduct(null)}
-          className="fixed inset-0 z-[90] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
-        >
-          <form
-            onSubmit={handleSaveProduct}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[#F2EFEA] border border-[#0D0C0B]/20 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
-          >
-            <div className="px-5 py-4 border-b border-[#0D0C0B]/15 flex items-center justify-between bg-white">
-              <h3 className="font-grotesque text-xl font-bold">
-                {editingProduct._isNew ? 'Add New Product' : `Edit — ${editingProduct.name}`}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="w-8 h-8 border border-[#0D0C0B]/25 flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                    SECTION *
-                  </label>
-                  <select
-                    value={editingProduct.section}
-                    disabled={!editingProduct._isNew}
-                    onChange={(e) => {
-                      const sec = e.target.value;
-                      setEditingProduct({
-                        ...editingProduct,
-                        section: sec,
-                        is_custom_only: sec === 'agbada' || sec === 'kaftan',
-                      });
-                    }}
-                    className="w-full h-10 px-2.5 bg-white border border-[#0D0C0B]/30 text-xs"
-                  >
-                    {SECTIONS.filter((s) => s.key !== 'all').map((s) => (
-                      <option key={s.key} value={s.key}>
-                        {s.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                    PRICE (GHS)
-                  </label>
-                  <input
-                    type="number"
-                    disabled={
-                      editingProduct.section === 'agbada' ||
-                      editingProduct.section === 'kaftan' ||
-                      editingProduct.is_custom_only
-                    }
-                    value={editingProduct.price_ghs ?? ''}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, price_ghs: e.target.value })
-                    }
-                    placeholder={
-                      editingProduct.section === 'agbada' || editingProduct.section === 'kaftan'
-                        ? 'Made to Order'
-                        : '1500'
-                    }
-                    className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-sm disabled:bg-[#E6E2DA]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                  PRODUCT NAME *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editingProduct.name}
-                  onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                  className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-sm"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                    SUBTITLE / CATEGORY
-                  </label>
-                  <input
-                    type="text"
-                    value={editingProduct.subtitle || ''}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, subtitle: e.target.value })
-                    }
-                    className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                    COLLECTION / PALETTE
-                  </label>
-                  <input
-                    type="text"
-                    value={
-                      editingProduct.section === 'agbada' || editingProduct.section === 'kaftan'
-                        ? editingProduct.palette || ''
-                        : editingProduct.collection || ''
-                    }
-                    onChange={(e) =>
-                      setEditingProduct(
-                        editingProduct.section === 'agbada' || editingProduct.section === 'kaftan'
-                          ? { ...editingProduct, palette: e.target.value }
-                          : { ...editingProduct, collection: e.target.value }
-                      )
-                    }
-                    className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-xs"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
-                  DESCRIPTION / STORY
-                </label>
-                <textarea
-                  rows={2}
-                  value={editingProduct.description || ''}
-                  onChange={(e) =>
-                    setEditingProduct({ ...editingProduct, description: e.target.value })
-                  }
-                  className="w-full px-3 py-2 bg-white border border-[#0D0C0B]/30 text-xs"
-                />
-              </div>
-
-              {/* Photo Upload from Phone Camera / Gallery */}
-              <div className="bg-white border border-[#0D0C0B]/15 p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-micro text-[8.5px] font-bold">MAIN PHOTO *</span>
-                  <label className="h-8 px-3 bg-[#0D0C0B] text-white hover:bg-[#B92828] font-micro text-[8.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                    <Upload className="w-3 h-3" />
-                    <span>{uploadingImg ? 'UPLOADING...' : 'UPLOAD FROM DEVICE'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => handleImageFileUpload(e.target.files?.[0], 'image_url')}
-                    />
-                  </label>
-                </div>
-
-                {editingProduct.image_url && (
-                  <img
-                    src={editingProduct.image_url}
-                    alt=""
-                    className="h-28 w-auto object-contain bg-[#F2EFEA] p-1"
-                  />
-                )}
-
-                <input
-                  type="text"
-                  required
-                  value={editingProduct.image_url}
-                  onChange={(e) =>
-                    setEditingProduct({ ...editingProduct, image_url: e.target.value })
-                  }
-                  placeholder="/assets/... or uploaded URL"
-                  className="w-full h-9 px-2.5 bg-[#F6F4EF] border border-[#0D0C0B]/20 text-xs"
-                />
-              </div>
-            </div>
-
-            <div className="px-5 py-3.5 border-t border-[#0D0C0B]/15 bg-white flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="h-10 px-4 border border-[#0D0C0B]/30 font-micro text-[9.5px] font-bold cursor-pointer"
-              >
-                CANCEL
-              </button>
-              <button
-                type="submit"
-                disabled={savingProduct || uploadingImg}
-                className="h-10 px-6 bg-[#0D0C0B] text-white hover:bg-[#B92828] font-micro text-[9.5px] font-bold cursor-pointer disabled:opacity-50"
-              >
-                {savingProduct ? 'SAVING...' : 'SAVE TO LIVE STORE →'}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      {/* ==================== MODAL: SECTION-SMART PRODUCT EDITOR w/ AI CUTOUT & LIVE PREVIEW ==================== */}
+      <ProductEditorModal
+        product={editingProduct}
+        onChange={setEditingProduct}
+        onClose={() => setEditingProduct(null)}
+        onSubmit={handleSaveProduct}
+        saving={savingProduct}
+        onToast={showToast}
+      />
 
       {/* ==================== MODAL: ADD WALK-IN FITTING ==================== */}
       {newWalkinOpen && (

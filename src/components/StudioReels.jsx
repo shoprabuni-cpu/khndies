@@ -10,7 +10,8 @@ import { MaskedHeading, DrawHairline, EditorialRise } from './ShowroomReveal';
  * Mobile: Horizontal peek carousel + Native Full-Screen Vertical Snap-Scroll Reels Player
  * (TikTok/Instagram Reels physics with swipe-up progression & instant shop/WhatsApp CTA).
  */
-export default function StudioReels({ onLockScroll }) {
+export default function StudioReels({ reels: propReels, onLockScroll }) {
+  const reels = propReels && propReels.length ? propReels : STUDIO_REELS;
   const [unmutedId, setUnmutedId] = useState(null);
   const [fullscreenIdx, setFullscreenIdx] = useState(null);
   const [activeFsIdx, setActiveFsIdx] = useState(0);
@@ -76,7 +77,7 @@ export default function StudioReels({ onLockScroll }) {
     const el = fsContainerRef.current;
     if (!el || !el.clientHeight) return;
     const snapped = Math.round(el.scrollTop / el.clientHeight);
-    if (snapped !== activeFsIdx && snapped >= 0 && snapped < STUDIO_REELS.length) {
+    if (snapped !== activeFsIdx && snapped >= 0 && snapped < reels.length) {
       setActiveFsIdx(snapped);
     }
   };
@@ -100,22 +101,27 @@ export default function StudioReels({ onLockScroll }) {
             </MaskedHeading>
           </div>
           <p className="font-micro text-[9.5px] sm:text-[10.5px] text-[#433F3A]">
-            <span className="hidden sm:inline">05 SHORT VIDEOS · TAP SPEAKER FOR SOUND</span>
-            <span className="sm:hidden">05 SHORT VIDEOS · TAP ANY TO WATCH FULL SCREEN</span>
+            <span className="hidden sm:inline">
+              {String(reels.length).padStart(2, '0')} SHORT VIDEOS · TAP SPEAKER FOR SOUND
+            </span>
+            <span className="sm:hidden">
+              {String(reels.length).padStart(2, '0')} SHORT VIDEOS · TAP ANY TO WATCH FULL SCREEN
+            </span>
           </p>
         </div>
         <DrawHairline />
 
-        {/* 5 Vertical 9:16 Cinema Cards — 2-Col Live Grid on Mobile, 5-Col Cinema Wall on Desktop */}
+        {/* Vertical 9:16 Cinema Cards — 2-Col Live Grid on Mobile, 5-Col Cinema Wall on Desktop */}
         <div className="mt-6 sm:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
-          {STUDIO_REELS.map((reel, idx) => {
+          {reels.map((reel, idx) => {
             const isAudible = unmutedId === reel.id;
+            const isOddLast = reels.length % 2 === 1 && idx === reels.length - 1;
             return (
               <EditorialRise
                 key={reel.id}
                 delay={idx * 0.07}
                 className={`flex flex-col justify-between ${
-                  idx === STUDIO_REELS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  isOddLast ? 'col-span-2 sm:col-span-1' : ''
                 }`}
               >
                 <div
@@ -125,7 +131,7 @@ export default function StudioReels({ onLockScroll }) {
                     }
                   }}
                   className={`relative bg-[#141312] overflow-hidden shadow-md group cursor-pointer sm:cursor-default ${
-                    idx === STUDIO_REELS.length - 1
+                    isOddLast
                       ? 'aspect-[16/10] sm:aspect-[9/16]'
                       : 'aspect-[9/16]'
                   }`}
@@ -232,7 +238,8 @@ export default function StudioReels({ onLockScroll }) {
             {/* Fixed Top Chrome */}
             <div className="fixed top-0 left-0 right-0 z-30 pt-safe px-4 py-3 flex items-center justify-between pointer-events-none">
               <span className="pointer-events-auto bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full font-micro text-[9.5px] font-bold">
-                IN MOTION · 0{activeFsIdx + 1} / 0{STUDIO_REELS.length}
+                IN MOTION · {String(activeFsIdx + 1).padStart(2, '0')} /{' '}
+                {String(reels.length).padStart(2, '0')}
               </span>
 
               <div className="pointer-events-auto flex items-center gap-2">
@@ -266,7 +273,7 @@ export default function StudioReels({ onLockScroll }) {
               data-lenis-prevent-touch
               className="w-full h-[100dvh] overflow-y-scroll snap-y snap-mandatory no-scrollbar overscroll-contain"
             >
-              {STUDIO_REELS.map((reel, idx) => (
+              {reels.map((reel, idx) => (
                 <div
                   key={reel.id}
                   onClick={() => setFsMuted((m) => !m)}
@@ -321,7 +328,7 @@ export default function StudioReels({ onLockScroll }) {
                       </a>
                     )}
 
-                    {idx < STUDIO_REELS.length - 1 && (
+                    {idx < reels.length - 1 && (
                       <div className="flex items-center justify-center gap-1 font-micro text-[8.5px] text-white/60 pb-1">
                         <ChevronUp className="w-3.5 h-3.5 animate-bounce" />
                         <span>SWIPE UP FOR NEXT VIDEO</span>

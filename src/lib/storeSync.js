@@ -2,6 +2,7 @@ import { supabase } from './supabase';
 import {
   BRAND,
   CURRENCIES,
+  LOOKBOOK_LOOKS,
   RAIL_ITEMS,
   AGBADA_ITEMS,
   KAFTAN_ITEMS,
@@ -10,6 +11,7 @@ import {
   RESORT_MORPH_SETS,
   RESORT_EDITS,
   SIGNATURE_STYLING,
+  STUDIO_REELS,
 } from '../data/showroomData';
 
 export const DEFAULT_SETTINGS = {
@@ -28,6 +30,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 export const DEFAULT_CATALOG = {
+  lookbook: LOOKBOOK_LOOKS,
   rail: RAIL_ITEMS,
   agbada: AGBADA_ITEMS,
   kaftan: KAFTAN_ITEMS,
@@ -35,6 +38,7 @@ export const DEFAULT_CATALOG = {
   streetwear: STREETWEAR_DROPS,
   resort: [...RESORT_MORPH_SETS, ...RESORT_EDITS],
   styling: SIGNATURE_STYLING,
+  reels: STUDIO_REELS,
 };
 
 function mapProductRowsToCatalog(rows) {
@@ -149,23 +153,78 @@ function mapProductRowsToCatalog(rows) {
   };
 }
 
+function mapLookbookRows(rows) {
+  if (!rows || rows.length === 0) return LOOKBOOK_LOOKS;
+  return rows.map((r, idx) => ({
+    id: r.id,
+    number: r.number || String(idx + 1).padStart(2, '0'),
+    collectionKey: r.collection_key || 'collection',
+    collectionTitle: r.collection_title,
+    subtitle: r.subtitle || '',
+    moodBg: r.mood_bg || '#EFECE7',
+    story: r.story || '',
+    mainImage: r.main_image,
+    gallery:
+      Array.isArray(r.gallery) && r.gallery.length
+        ? r.gallery
+        : [{ label: '01 FRONT', src: r.main_image }],
+    pieces: Array.isArray(r.pieces) ? r.pieces : [],
+  }));
+}
+
+function mapReelRows(rows) {
+  if (!rows || rows.length === 0) return STUDIO_REELS;
+  return rows.map((r) => ({
+    id: r.id,
+    tag: r.tag || 'IN THE STUDIO',
+    title: r.title,
+    caption: r.caption || '',
+    video: r.video_url,
+    ctaLabel: r.cta_label || 'SHOP NOW',
+    ctaHref: r.cta_href || '#lookbook',
+    whatsappText: r.whatsapp_text || undefined,
+  }));
+}
+
 /**
- * Fetches live active products + studio settings from Supabase.
+ * Fetches live active products, lookbook looks, studio reels, and settings from Supabase.
  * Falls back gracefully to local defaults if offline.
  */
 export async function fetchLiveStoreData() {
   try {
-    const [{ data: products, error: pErr }, { data: settingsRow, error: sErr }] = await Promise.all([
+    const [
+      { data: products, error: pErr },
+      { data: settingsRow, error: sErr },
+      { data: looks, error: lErr },
+      { data: reels, error: rErr },
+    ] = await Promise.all([
       supabase
         .from('products')
         .select('*')
         .eq('is_active', true)
         .order('sort_order', { ascending: true }),
       supabase.from('store_settings').select('*').eq('id', 1).maybeSingle(),
+      supabase
+        .from('lookbook_looks')
+        .select('*')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true }),
+      supabase
+        .from('studio_reels')
+        .select('*')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true }),
     ]);
 
+    const mappedProducts =
+      !pErr && products?.length ? mapProductRowsToCatalog(products) : DEFAULT_CATALOG;
+
     return {
-      catalog: !pErr && products?.length ? mapProductRowsToCatalog(products) : DEFAULT_CATALOG,
+      catalog: {
+        ...mappedProducts,
+        lookbook: !lErr && looks?.length ? mapLookbookRows(looks) : LOOKBOOK_LOOKS,
+        reels: !rErr && reels?.length ? mapReelRows(reels) : STUDIO_REELS,
+      },
       settings: !sErr && settingsRow ? { ...DEFAULT_SETTINGS, ...settingsRow } : DEFAULT_SETTINGS,
     };
   } catch {

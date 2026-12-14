@@ -9,8 +9,14 @@ import { showroomSound } from '../utils/soundEngine';
  * Unified desktop & mobile architecture: real 3D depth-layered runway with visible flanking looks
  * + immediate 2-column transparent garment cutouts side-by-side (zero hidden sheets!).
  */
-export default function LookbookStage({ currency, onAddToBag, onAddMultipleToBag }) {
-  const total = LOOKBOOK_LOOKS.length;
+export default function LookbookStage({
+  currency,
+  looks: propLooks,
+  onAddToBag,
+  onAddMultipleToBag,
+}) {
+  const looks = propLooks && propLooks.length ? propLooks : LOOKBOOK_LOOKS;
+  const total = looks.length;
 
   const [scrub, setScrub] = useState(0);
   const [velocity, setVelocity] = useState(0);
@@ -51,7 +57,21 @@ export default function LookbookStage({ currency, onAddToBag, onAddMultipleToBag
   }, []);
 
   const activeIndex = ((Math.round(scrub) % total) + total) % total;
-  const activeLook = LOOKBOOK_LOOKS[activeIndex];
+  const activeLook = looks[activeIndex] || looks[0];
+
+  // Dynamically derive chapter tabs from live looks (keeps PIECES / TERRA / UNFOLDING + any new collection!)
+  const chapterTabs = [];
+  const seenKeys = new Set();
+  looks.forEach((lk, idx) => {
+    if (!seenKeys.has(lk.collectionKey)) {
+      seenKeys.add(lk.collectionKey);
+      const shortTitle =
+        lk.collectionTitle === 'PIECES OF ME'
+          ? 'PIECES'
+          : lk.collectionTitle.slice(0, 12).toUpperCase();
+      chapterTabs.push({ key: lk.collectionKey, label: shortTitle, idx });
+    }
+  });
 
   useEffect(() => {
     if (activeIndex !== lastSnappedIdxRef.current) {
@@ -184,7 +204,7 @@ export default function LookbookStage({ currency, onAddToBag, onAddMultipleToBag
               onPointerCancel={handlePointerUp}
               className="relative w-full h-[325px] sm:h-[470px] lg:h-[540px] flex items-center justify-center select-none touch-pan-y"
             >
-              {LOOKBOOK_LOOKS.map((look, idx) => {
+              {looks.map((look, idx) => {
                 let offset = idx - scrub;
                 while (offset > total / 2) offset -= total;
                 while (offset < -total / 2) offset += total;
@@ -312,12 +332,8 @@ export default function LookbookStage({ currency, onAddToBag, onAddMultipleToBag
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  {[
-                    { key: 'pieces-of-me', label: 'PIECES', idx: 0 },
-                    { key: 'terra', label: 'TERRA', idx: 2 },
-                    { key: 'unfolding', label: 'UNFOLDING', idx: 4 },
-                  ].map((tab) => (
+                <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+                  {chapterTabs.map((tab) => (
                     <button
                       key={tab.key}
                       onClick={() => jumpToIndex(tab.idx)}
