@@ -9,13 +9,16 @@ export default function BespokeModal({ piece, onClose }) {
   const [baseColor, setBaseColor] = useState('Same color as photo');
   const [notes, setNotes] = useState('');
 
+  const isKaftan = piece?.category === 'KAFTAN';
+  const pieceType = isKaftan ? 'Kaftan' : 'Agbada';
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!piece) return;
     const msg = [
       `Hello Mz-Khandies Kollection!`,
-      `I would like to order a custom Agbada:`,
-      `• Design: NO. ${piece.code} — ${piece.name}`,
+      `I would like to order a custom ${pieceType}:`,
+      `• Design: ${pieceType.toUpperCase()} NO. ${piece.code} — ${piece.name}`,
       `• Name: ${clientName || 'Not provided'}`,
       `• Preferred Color: ${baseColor}`,
       `• Event Date: ${eventDate || 'Flexible'}`,
@@ -69,7 +72,7 @@ export default function BespokeModal({ piece, onClose }) {
             <form onSubmit={handleSubmit} className="md:col-span-7 p-6 md:p-8 flex flex-col gap-4">
               <div>
                 <p className="font-micro text-[9px] text-[#8E8980]">
-                  DESIGN NO. {piece.code} · CUSTOM ORDER
+                  {pieceType.toUpperCase()} NO. {piece.code} · MADE TO ORDER
                 </p>
                 <h3 className="font-grotesque text-2xl md:text-3xl font-semibold text-[#F2EFE9] mt-1">
                   {piece.name}

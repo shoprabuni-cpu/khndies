@@ -22,7 +22,7 @@ export const CURRENCIES = {
 };
 
 export function formatPrice(amountGHS, currencyCode = 'GHS') {
-  if (amountGHS == null) return 'ON REQUEST';
+  if (amountGHS == null) return 'MADE TO ORDER';
   const cur = CURRENCIES[currencyCode] || CURRENCIES.GHS;
   const converted = Math.round(amountGHS * cur.rate);
   if (currencyCode === 'GHS') return `GHS ${converted.toLocaleString('en-US')}`;
@@ -380,8 +380,6 @@ export const AGBADA_ITEMS = [
     name: 'Artisan Tools Agbada',
     palette: 'Obsidian · Crimson & Silver',
     motif: 'Hand-Embroidered Craftsman Tools & Kufi',
-    priceGHS: 3200,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-craftsman-tools.webp',
     story:
       'Paintbrushes, wrenches, hammers, and set-squares hand-embroidered in silver and crimson across matte obsidian.',
@@ -393,8 +391,6 @@ export const AGBADA_ITEMS = [
     name: 'Regal Ivory & Burgundy',
     palette: 'Warm Ivory · Burgundy & Slate',
     motif: 'Floral Lattice & Embroidered Kufi',
-    priceGHS: 3000,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-ivory-burgundy-medallion.webp',
     story:
       'Dense geometric lattice neckline descending into four interlocking burgundy floral medallions.',
@@ -406,8 +402,6 @@ export const AGBADA_ITEMS = [
     name: 'Stone Grey & Olive Medallion',
     palette: 'Stone Grey · Deep Olive & Silver',
     motif: 'Checkerboard Placket & Four Vertical Florals',
-    priceGHS: 3000,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-stone-grey-olive-front.webp',
     sideImage: '/assets/atelier-agbada/agbada-stone-grey-olive-side.webp',
     story:
@@ -420,8 +414,6 @@ export const AGBADA_ITEMS = [
     name: 'Velvet & Silver Eyelets',
     palette: 'Jet Black · Brushed Silver',
     motif: 'Velvet Placket w/ Metallic Grommets',
-    priceGHS: 3200,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-silver-eyelets.webp',
     story:
       'Plush black velvet inset traced with silver botanical petals finished with bold silver eyelets.',
@@ -433,8 +425,6 @@ export const AGBADA_ITEMS = [
     name: '3D Braided Gold Relief',
     palette: 'Obsidian · Antique Gold',
     motif: 'Raised Braided Medallion & Beadwork',
-    priceGHS: 3400,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-gold-braided-knot.webp',
     story:
       'Asymmetric gold geometry balanced by a three-dimensional braided knot medallion studded with hand-sewn beads.',
@@ -446,8 +436,6 @@ export const AGBADA_ITEMS = [
     name: 'Sculptural Sage Jacquard',
     palette: 'Cream · Sage & Burnished Gold',
     motif: 'Gold-Outlined Swirl Embroidery',
-    priceGHS: 3300,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-cream-sage-gold-swirl-detail.webp',
     story:
       'Heavily textured jacquard embroidery featuring interlocking spiral swirls outlined in luminous metallic gold.',
@@ -459,8 +447,6 @@ export const AGBADA_ITEMS = [
     name: 'Cobalt Ceremonial Vessels',
     palette: 'Slate Grey · Royal Cobalt',
     motif: 'Ornate Ginger Jars & Radiating Stitch',
-    priceGHS: 3200,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-slate-grey-ceremonial-vessels.webp',
     story:
       'Cobalt-and-white ceremonial vessels radiating fine stitched rays across cool slate suiting, with matching Kufi.',
@@ -472,8 +458,6 @@ export const AGBADA_ITEMS = [
     name: 'Crowned Sovereign Tapestry',
     palette: 'Jet Black · Gold & Ochre',
     motif: 'Woven Tapestry Chest Portrait',
-    priceGHS: 3500,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-crowned-gorilla.webp',
     story:
       'Statement menswear featuring an intricate woven and embroidered portrait crowned in gold.',
@@ -485,8 +469,6 @@ export const AGBADA_ITEMS = [
     name: 'Royal Amethyst Lattice',
     palette: 'Deep Purple · Tonal Lavender',
     motif: 'Tonal Geometric Embroidery',
-    priceGHS: 2900,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-royal-purple-lattice.webp',
     story:
       'Rich deep purple ceremonial Agbada finished with shimmering lavender lattice embroidery.',
@@ -498,8 +480,6 @@ export const AGBADA_ITEMS = [
     name: 'Celestial Patchwork White',
     palette: 'Crisp White · Gold & Lavender',
     motif: 'Tiled Squares, Tassel & Gold Stars',
-    priceGHS: 3100,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-white-gold-stars-patchwork.webp',
     story:
       'Crisp white ceremonial drape featuring embroidered geometric tiles, a gold lantern tassel, and cascading stars.',
@@ -511,87 +491,79 @@ export const AGBADA_ITEMS = [
     name: 'Ivory Geometric Moto',
     palette: 'Ivory White · Bronze & Silver',
     motif: 'Circular Fan Medallion & Moto Icons',
-    priceGHS: 3100,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-white-motorcycle-medallion.webp',
     story:
       'Classic circular medallion embroidery paired with twin embroidered motorcycles at the lower corners.',
   },
 ];
 
-// 6 Bespoke & Tailored Kaftans for the Dedicated Kaftan House Section
+// 6 Custom-Tailored Kaftans for The Kaftan House (Made-to-Measure Only)
 export const KAFTAN_ITEMS = [
   {
     id: 'kaftan-teal-obsidian',
     code: '01',
+    category: 'KAFTAN',
     name: 'Teal & Obsidian Dual-Stripe Kaftan',
-    silhouette: 'Long-Sleeve Senator Tailoring',
+    silhouette: 'Long-Sleeve Tailored Kaftan',
     palette: 'Deep Petrol Teal · Matte Black Trim',
-    priceGHS: 1100,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-teal-obsidian-stripe.webp',
     story:
-      'Sharp asymmetric twin obsidian placket bands across textured petrol-teal suiting, finished with a subtle metallic chest bar.',
+      'Sharp twin black placket bands across textured petrol-teal suiting, finished with a subtle metallic chest bar.',
   },
   {
     id: 'kaftan-lavender-plum',
     code: '02',
-    name: 'Lavender & Plum Architectural Kaftan',
-    silhouette: 'Long-Sleeve Tailored Two-Piece',
+    category: 'KAFTAN',
+    name: 'Lavender & Plum Tailored Kaftan',
+    silhouette: 'Long-Sleeve Two-Piece Kaftan',
     palette: 'Soft Lilac · Royal Plum Trim',
-    priceGHS: 1100,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-lavender-plum-trim.webp',
     story:
-      'Clean contemporary tailoring in luminous lilac accented with precision deep-plum geometric neckline and welt pocket piping.',
+      'Clean contemporary tailoring in soft lilac accented with deep-plum neckline and pocket trim.',
   },
   {
     id: 'kaftan-amber-crown',
     code: '03',
+    category: 'KAFTAN',
     name: 'Burnt Amber Sovereign Kaftan',
     silhouette: 'Long-Sleeve Formal Kaftan',
     palette: 'Burnt Ochre · Onyx & Gold Chain Pin',
-    priceGHS: 1150,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-amber-onyx-crown.webp',
     story:
-      'Statement burnt-amber suiting anchored by a graphic black-and-gold diagonal stripe chest panel and regal crown lapel chain.',
+      'Statement burnt-amber suiting finished with a black-and-gold diagonal stripe chest panel and gold crown pin.',
   },
   {
     id: 'kaftan-charcoal-short',
     code: '04',
+    category: 'KAFTAN',
     name: 'Charcoal Heather Short-Sleeve Kaftan',
     silhouette: 'Short-Sleeve Modern Kaftan',
     palette: 'Heather Charcoal · Midnight Navy Trim',
-    priceGHS: 950,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-charcoal-navy-short.webp',
     story:
-      'Effortless daytime refinement in breathable heather charcoal with crisp midnight-navy button tab and pocket detailing.',
+      'Effortless daytime refinement in breathable heather charcoal with crisp midnight-navy collar and pocket detail.',
   },
   {
     id: 'kaftan-royal-navy-tassel',
     code: '05',
-    name: 'Royal Navy Tassel Couture Kaftan',
+    category: 'KAFTAN',
+    name: 'Royal Navy Tassel Kaftan',
     silhouette: 'Ceremonial Kaftan & Yellow Fila',
     palette: 'Deep Navy · Ochre Gold & Woven Hem',
-    priceGHS: 1250,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-royal-navy-tassel.webp',
     story:
-      'Minimalist royal-navy ceremonial kaftan elevated by an ochre silk pocket tassel, matching yellow Fila cap, and diagonal color-blocked hem.',
+      'Clean royal-navy ceremonial kaftan finished with a gold silk pocket tassel, matching yellow Fila cap, and woven hem.',
   },
   {
     id: 'kaftan-sovereign-gold-cape',
     code: '06',
+    category: 'KAFTAN',
     name: 'Sovereign Gold Cape Kaftan',
-    silhouette: 'Couture Kaftan w/ Asymmetric Cape',
+    silhouette: 'Ceremonial Kaftan with Cape',
     palette: 'Burnished Gold · Obsidian Pinstripe',
-    priceGHS: 1450,
-    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-kaftans/kaftan-sovereign-gold-cape.webp',
     story:
-      'Commanding golden-ochre two-piece kaftan crowned with a flowing diagonally pinstriped asymmetric cape — sculpted for weddings and galas.',
+      'Commanding golden-ochre two-piece kaftan crowned with a flowing pinstriped cape — tailored for weddings and galas.',
   },
 ];
 

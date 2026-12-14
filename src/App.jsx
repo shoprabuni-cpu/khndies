@@ -228,13 +228,11 @@ export default function App() {
         />
 
         <AgbadaAtelier
-          currency={currency}
-          onAddToBag={addSingleItem}
           onRequestBespoke={(piece) => setBespokePiece(piece)}
           onLockScroll={handleLockScroll}
         />
 
-        <KaftanHouse currency={currency} onAddToBag={addSingleItem} />
+        <KaftanHouse onRequestBespoke={(piece) => setBespokePiece(piece)} />
 
         {/* Velocity-Reactive Kinetic Brand Ribbon */}
         <KineticRibbon />

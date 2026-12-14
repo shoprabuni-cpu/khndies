@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Grid2X2, X, ZoomIn, Check } from 'lucide-react';
-import { AGBADA_ITEMS, formatPrice } from '../data/showroomData';
+import { ChevronLeft, ChevronRight, Grid2X2, X, ZoomIn } from 'lucide-react';
+import { AGBADA_ITEMS } from '../data/showroomData';
 import { showroomSound } from '../utils/soundEngine';
 import { MaskedHeading, EditorialRise, LUXURY_EASE } from './ShowroomReveal';
 
@@ -10,7 +10,7 @@ import { MaskedHeading, EditorialRise, LUXURY_EASE } from './ShowroomReveal';
  * Dedicated exclusively to ceremonial chrome-mannequin Agbadas with Adaptive Ambient Vault Lighting,
  * Front / 3/4 Side angle toggle where available, and live 2.4x Embroidery Zoom Loupe.
  */
-export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestBespoke, onLockScroll }) {
+export default function AgbadaAtelier({ onRequestBespoke, onLockScroll }) {
   const items = AGBADA_ITEMS;
   const total = items.length;
 
@@ -22,8 +22,6 @@ export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestB
   const [zoomLevel, setZoomLevel] = useState(2);
   const [zoomPan, setZoomPan] = useState({ x: 0, y: 0 });
   const [isMobileWidth, setIsMobileWidth] = useState(false);
-  const [selectedSize, setSelectedSize] = useState('M');
-  const [addedFlash, setAddedFlash] = useState(false);
   const [loupe, setLoupe] = useState({ visible: false, x: 0, y: 0, bgX: 50, bgY: 50 });
 
   const targetScrubRef = useRef(0);
@@ -137,23 +135,6 @@ export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestB
       bgX: (x / rect.width) * 100,
       bgY: (y / rect.height) * 100,
     });
-  };
-
-  const handleAddActiveAgbada = () => {
-    const rect = centerCardRef.current ? centerCardRef.current.getBoundingClientRect() : null;
-    onAddToBag?.(
-      {
-        id: activePiece.id,
-        name: activePiece.name,
-        category: 'Agbada Collection',
-        priceGHS: activePiece.priceGHS,
-        size: selectedSize,
-        image: activePiece.image,
-      },
-      rect
-    );
-    setAddedFlash(true);
-    setTimeout(() => setAddedFlash(false), 1500);
   };
 
   const motionBlurPx = Math.min(3.8, Math.abs(velocity) * 22);
@@ -386,7 +367,7 @@ export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestB
         </button>
       </motion.div>
 
-      {/* BOTTOM FLOATING MUSEUM PLACARD — Price, Size Selector, Direct ADD TO BAG + Custom Order */}
+      {/* BOTTOM FLOATING MUSEUM PLACARD — Custom-Order-Only Tailoring */}
       <EditorialRise className="relative z-20 max-w-[1520px] w-full mx-auto px-3.5 sm:px-5 md:px-10 pt-5 border-t border-white/20 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3 flex-wrap">
@@ -394,9 +375,7 @@ export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestB
               NO. {activePiece.code} / {String(total).padStart(2, '0')}
             </span>
             <span className="font-micro text-[10.5px] text-[#D2CCC2]">{activePiece.palette}</span>
-            <span className="font-micro text-[11.5px] font-bold text-white">
-              {formatPrice(activePiece.priceGHS, currency)}
-            </span>
+            <span className="font-micro text-[10px] text-white/85">· MADE TO ORDER</span>
           </div>
           <h3 className="font-grotesque text-2xl sm:text-3xl font-bold text-white mt-1 leading-tight">
             {activePiece.name}
@@ -404,66 +383,34 @@ export default function AgbadaAtelier({ currency = 'GHS', onAddToBag, onRequestB
           <p className="text-[13px] text-[#D2CCC2] mt-1 line-clamp-2">{activePiece.story}</p>
         </div>
 
-        <div className="lg:col-span-3 flex flex-col gap-2">
-          <div className="flex items-center gap-1.5">
-            {items.map((piece, idx) => (
-              <button
-                key={piece.id}
-                onClick={() => jumpToIndex(idx)}
-                title={`${piece.code} — ${piece.name}`}
-                aria-label={`Jump to ${piece.name}`}
-                className="flex-1 py-2 group cursor-pointer"
-              >
-                <span
-                  className={`block h-[3px] transition-all ${
-                    idx === activeIdx ? 'bg-white' : 'bg-white/25 group-hover:bg-white/60'
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-          {/* Standard Sizes or Custom Fit Selector */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(activePiece.sizes || ['S', 'M', 'L', 'XL', 'CUSTOM']).map((sz) => (
-              <button
-                key={sz}
-                onClick={() => setSelectedSize(sz)}
-                className={`min-w-[34px] h-8 px-2 font-micro text-[9.5px] border transition-colors cursor-pointer ${
-                  selectedSize === sz
-                    ? 'bg-white text-[#0B0A09] border-white font-bold'
-                    : 'bg-black/40 border-white/35 text-white hover:border-white'
+        <div className="lg:col-span-3 flex items-center gap-1.5">
+          {items.map((piece, idx) => (
+            <button
+              key={piece.id}
+              onClick={() => jumpToIndex(idx)}
+              title={`${piece.code} — ${piece.name}`}
+              aria-label={`Jump to ${piece.name}`}
+              className="flex-1 py-3 group cursor-pointer"
+            >
+              <span
+                className={`block h-[3px] transition-all ${
+                  idx === activeIdx ? 'bg-white' : 'bg-white/25 group-hover:bg-white/60'
                 }`}
-              >
-                {sz}
-              </button>
-            ))}
-          </div>
+              />
+            </button>
+          ))}
         </div>
 
-        <div className="lg:col-span-4 flex flex-col sm:flex-row lg:justify-end items-stretch sm:items-center gap-2.5">
-          <button
-            onClick={handleAddActiveAgbada}
-            className={`flex-1 sm:flex-initial h-12 px-6 font-micro text-[10.5px] font-bold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer ${
-              addedFlash
-                ? 'bg-[#B92828] text-white'
-                : 'bg-white text-[#0B0A09] hover:bg-[#B92828] hover:text-white'
-            }`}
-          >
-            {addedFlash ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span>ADDED TO BAG</span>
-              </>
-            ) : (
-              <span>ADD TO BAG · {formatPrice(activePiece.priceGHS, currency)}</span>
-            )}
-          </button>
-
+        <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-3">
+          <span className="hidden xl:inline-flex items-center gap-1.5 font-micro text-[9.5px] text-[#C8C2B8]">
+            <ZoomIn className="w-3.5 h-3.5" />
+            <span>MOVE OVER PHOTO TO ZOOM</span>
+          </span>
           <button
             onClick={() => onRequestBespoke(activePiece)}
-            className="h-12 px-4 border border-white/60 text-white hover:bg-white hover:text-[#0B0A09] transition-colors font-micro text-[10px] font-bold cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto h-12 px-7 bg-white text-[#0B0A09] hover:bg-[#B92828] hover:text-white transition-colors font-micro text-[11px] font-bold cursor-pointer"
           >
-            CUSTOM ORDER
+            ORDER CUSTOM FIT →
           </button>
         </div>
       </EditorialRise>

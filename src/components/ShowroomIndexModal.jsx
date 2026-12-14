@@ -55,21 +55,20 @@ export default function ShowroomIndexModal({
         name: it.name,
         category: 'agbada',
         badge: `AGBADA NO. ${it.code}`,
-        priceGHS: it.priceGHS,
+        priceGHS: null,
         image: it.image,
         isCutout: false,
-        defaultSize: 'M',
-        rawAgbada: it,
+        customOrderPiece: it,
       })),
       ...KAFTAN_ITEMS.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'kaftans',
-        badge: 'KAFTAN HOUSE',
-        priceGHS: it.priceGHS,
+        badge: `KAFTAN NO. ${it.code}`,
+        priceGHS: null,
         image: it.image,
         isCutout: false,
-        defaultSize: 'M',
+        customOrderPiece: it,
       })),
       ...HEADWEAR_PEDESTAL.map((it) => ({
         id: it.id,
@@ -232,34 +231,34 @@ export default function ShowroomIndexModal({
                     </p>
                   </div>
 
-                  <div className="mt-3 space-y-1.5">
-                    <button
-                      onClick={(e) => handleQuickAdd(e, item)}
-                      className={`w-full h-8 font-micro text-[9.5px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer ${
-                        addedId === item.id
-                          ? 'bg-[#B92828] text-white'
-                          : 'bg-[#0D0C0B] text-white hover:bg-[#B92828]'
-                      }`}
-                    >
-                      {addedId === item.id ? (
-                        <>
-                          <Check className="w-3 h-3" />
-                          <span>ADDED</span>
-                        </>
-                      ) : (
-                        <span>ADD TO BAG ({item.defaultSize})</span>
-                      )}
-                    </button>
-
-                    {item.rawAgbada && (
+                  <div className="mt-3">
+                    {item.customOrderPiece ? (
                       <button
                         onClick={() => {
                           onClose();
-                          onRequestBespoke(item.rawAgbada);
+                          onRequestBespoke(item.customOrderPiece);
                         }}
-                        className="w-full h-7 border border-[#0D0C0B]/40 text-[#0D0C0B] hover:bg-[#0D0C0B] hover:text-white transition-colors font-micro text-[8.5px] font-bold cursor-pointer"
+                        className="w-full h-8 border border-[#0D0C0B] text-[#0D0C0B] hover:bg-[#0D0C0B] hover:text-white transition-colors font-micro text-[9.5px] font-bold cursor-pointer"
                       >
-                        OR ORDER CUSTOM FIT
+                        ORDER CUSTOM FIT →
+                      </button>
+                    ) : (
+                      <button
+                        onClick={(e) => handleQuickAdd(e, item)}
+                        className={`w-full h-8 font-micro text-[9.5px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer ${
+                          addedId === item.id
+                            ? 'bg-[#B92828] text-white'
+                            : 'bg-[#0D0C0B] text-white hover:bg-[#B92828]'
+                        }`}
+                      >
+                        {addedId === item.id ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>ADDED</span>
+                          </>
+                        ) : (
+                          <span>ADD TO BAG ({item.defaultSize})</span>
+                        )}
                       </button>
                     )}
                   </div>
