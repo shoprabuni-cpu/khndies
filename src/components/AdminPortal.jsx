@@ -67,7 +67,7 @@ export default function AdminPortal() {
 
   // Login / First-time setup state
   const [authMode, setAuthMode] = useState('signin'); // 'signin' | 'signup'
-  const [email, setEmail] = useState('myzzkhandy@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authMsg, setAuthMsg] = useState('');
   const [authErr, setAuthErr] = useState('');
@@ -208,7 +208,7 @@ export default function AdminPortal() {
           setAuthMsg('Admin account created and signed in!');
         } else {
           setAuthMsg(
-            'Account created! Check your email inbox (myzzkhandy@gmail.com) to confirm, then sign in.'
+            `Account created! Check your email inbox (${email.trim().toLowerCase()}) to confirm, then sign in.`
           );
           setAuthMode('signin');
         }
@@ -551,6 +551,7 @@ export default function AdminPortal() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@email.com"
                 className="w-full h-11 px-3.5 bg-black/50 border border-white/20 text-sm text-white focus:outline-none focus:border-white"
               />
             </div>
@@ -595,7 +596,7 @@ export default function AdminPortal() {
           </form>
 
           <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-[#A8A298]">
-            <span>Authorized: myzzkhandy@gmail.com</span>
+            <span>Authorized Studio Team Only</span>
             <a href="/" className="text-white underline underline-offset-4">
               ← Back to Store
             </a>
