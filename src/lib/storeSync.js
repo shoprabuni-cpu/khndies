@@ -238,7 +238,8 @@ export async function fetchLiveStoreData() {
 }
 
 /**
- * Records a completed Paystack or WhatsApp order into Supabase public.orders.
+ * Records a completed Paystack or WhatsApp order into Supabase public.orders
+ * and triggers an instant Resend email alert via Supabase Edge Function.
  */
 export async function recordStoreOrder(order) {
   try {
@@ -258,8 +259,19 @@ export async function recordStoreOrder(order) {
       order_status: 'new',
       notes: order.notes || null,
     });
-    if (error) console.warn('Order save warning:', error.message);
-    return !error;
+    if (error) {
+      console.warn('Order save warning:', error.message);
+      return false;
+    }
+
+    // Fire Resend email notification asynchronously (never blocks checkout UX)
+    supabase.functions
+      .invoke('send-order-email', {
+        body: { type: 'order', reference: order.reference },
+      })
+      .catch(() => {});
+
+    return true;
   } catch (err) {
     console.warn('Order save error:', err);
     return false;
@@ -267,11 +279,18 @@ export async function recordStoreOrder(order) {
 }
 
 /**
- * Records a Custom Fit (Agbada / Kaftan) or Size Guide measurement submission into public.custom_orders.
+ * Records a Custom Fit (Agbada / Kaftan) or Size Guide measurement submission into public.custom_orders
+ * and triggers an instant Resend studio alert email.
  */
 export async function recordCustomOrder(req) {
   try {
+    const id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : undefined;
+
     const { error } = await supabase.from('custom_orders').insert({
+      ...(id ? { id } : {}),
       request_type: req.requestType || 'agbada',
       design_code: req.designCode || null,
       design_name: req.designName,
@@ -285,12 +304,35 @@ export async function recordCustomOrder(req) {
       status: 'new',
       deposit_paid_ghs: 0,
     });
-    if (error) console.warn('Custom order save warning:', error.message);
-    return !error;
+    if (error) {
+      console.warn('Custom order save warning:', error.message);
+      return false;
+    }
+
+    if (id) {
+      supabase.functions
+        .invoke('send-order-email', {
+          body: { type: 'custom_order', id },
+        })
+        .catch(() => {});
+    }
+
+    return true;
   } catch (err) {
     console.warn('Custom order save error:', err);
     return false;
   }
+}
+
+/**
+ * Sends a test Resend notification email to the signed-in studio admin.
+ */
+export async function sendTestNotificationEmail() {
+  const { data, error } = await supabase.functions.invoke('send-order-email', {
+    body: { type: 'test' },
+  });
+  if (error) throw error;
+  return data;
 }
 
 /**

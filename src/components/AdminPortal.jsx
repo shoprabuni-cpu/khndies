@@ -20,9 +20,10 @@ import {
   Calendar,
   Sparkles,
   Film,
+  Mail,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { DEFAULT_SETTINGS } from '../lib/storeSync';
+import { DEFAULT_SETTINGS, sendTestNotificationEmail } from '../lib/storeSync';
 import { buildWhatsAppUrl } from '../data/showroomData';
 import ProductEditorModal from './admin/ProductEditorModal';
 import { LookbookManager, VideosManager } from './admin/LookbookVideosPanel';
@@ -94,6 +95,8 @@ export default function AdminPortal() {
   const [editingProduct, setEditingProduct] = useState(null); // null | product object (new or existing)
   const [savingProduct, setSavingProduct] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
+  const [emailTestResult, setEmailTestResult] = useState('');
   const [newWalkinOpen, setNewWalkinOpen] = useState(false);
   const [walkinForm, setWalkinForm] = useState({
     request_type: 'agbada',
@@ -1561,6 +1564,62 @@ export default function AdminPortal() {
             >
               {savingSettings ? 'SAVING...' : 'SAVE SETTINGS LIVE →'}
             </button>
+
+            {/* Resend Email Notifications Status & Test Trigger */}
+            <div className="pt-5 border-t border-[#0D0C0B]/15 space-y-3">
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#B92828]" />
+                <p className="font-micro text-[9.5px] font-bold">
+                  EMAIL NOTIFICATIONS (RESEND)
+                </p>
+              </div>
+              <p className="text-xs text-[#433F3A] leading-relaxed">
+                Automatically emails all authorized studio admins (and customers who enter an email
+                at checkout) on every new Paystack order, WhatsApp order, or Custom Agbada/Kaftan
+                fitting request.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={testingEmail}
+                  onClick={async () => {
+                    setTestingEmail(true);
+                    setEmailTestResult('');
+                    try {
+                      const res = await sendTestNotificationEmail();
+                      if (res?.skipped) {
+                        setEmailTestResult(
+                          'Waiting for RESEND_API_KEY in Supabase Edge Function Secrets.'
+                        );
+                      } else if (res?.sent) {
+                        setEmailTestResult(
+                          `Test email sent to ${session.user.email}! Check your inbox.`
+                        );
+                        showToast('Test email sent!');
+                      } else {
+                        setEmailTestResult(
+                          `Resend replied: ${res?.resend?.message || JSON.stringify(res?.resend || res)}`
+                        );
+                      }
+                    } catch (err) {
+                      setEmailTestResult(`Error: ${err.message}`);
+                    } finally {
+                      setTestingEmail(false);
+                    }
+                  }}
+                  className="h-10 px-5 border border-[#0D0C0B] text-[#0D0C0B] hover:bg-[#0D0C0B] hover:text-white transition-colors font-micro text-[9.5px] font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {testingEmail ? 'SENDING TEST EMAIL...' : 'SEND TEST EMAIL TO MY INBOX →'}
+                </button>
+              </div>
+
+              {emailTestResult && (
+                <p className="text-xs bg-[#F6F4EF] border border-[#0D0C0B]/15 px-3 py-2 text-[#0D0C0B]">
+                  {emailTestResult}
+                </p>
+              )}
+            </div>
           </form>
         )}
       </main>
