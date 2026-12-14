@@ -17,6 +17,7 @@ import CartDrawer from './components/CartDrawer';
 import BespokeModal from './components/BespokeModal';
 import SizeGuideDrawer from './components/SizeGuideDrawer';
 import ShowroomIndexModal from './components/ShowroomIndexModal';
+import DeliveryInfoModal from './components/DeliveryInfoModal';
 import { BRAND, buildWhatsAppUrl } from './data/showroomData';
 import { showroomSound } from './utils/soundEngine';
 
@@ -28,6 +29,7 @@ export default function App() {
   const [bagOpen, setBagOpen] = useState(false);
   const [indexOpen, setIndexOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [deliveryInfoOpen, setDeliveryInfoOpen] = useState(false);
   const [bagPulseKey, setBagPulseKey] = useState(0);
   const [dropEvent, setDropEvent] = useState(null);
   const [bespokePiece, setBespokePiece] = useState(null);
@@ -72,7 +74,9 @@ export default function App() {
 
   // Pause Lenis scroll when any full-screen overlay/drawer/mobile-sheet is open
   useEffect(() => {
-    const anyLocked = Boolean(bagOpen || indexOpen || sizeGuideOpen || bespokePiece || sheetLockCount > 0);
+    const anyLocked = Boolean(
+      bagOpen || indexOpen || sizeGuideOpen || deliveryInfoOpen || bespokePiece || sheetLockCount > 0
+    );
     if (lenisRef.current) {
       if (anyLocked) lenisRef.current.stop();
       else lenisRef.current.start();
@@ -81,7 +85,7 @@ export default function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [bagOpen, indexOpen, sizeGuideOpen, bespokePiece, sheetLockCount]);
+  }, [bagOpen, indexOpen, sizeGuideOpen, deliveryInfoOpen, bespokePiece, sheetLockCount]);
 
   // Smooth jump to any showroom room via Lenis
   const jumpToRoom = useCallback((id) => {
@@ -224,6 +228,8 @@ export default function App() {
         />
 
         <AgbadaAtelier
+          currency={currency}
+          onAddToBag={addSingleItem}
           onRequestBespoke={(piece) => setBespokePiece(piece)}
           onLockScroll={handleLockScroll}
         />
@@ -275,6 +281,12 @@ export default function App() {
                 className="px-4 py-2 border border-white/35 font-micro text-[9.5px] hover:bg-white hover:text-[#0B0A09] transition-colors cursor-pointer"
               >
                 SIZE GUIDE &amp; CUSTOM FIT
+              </button>
+              <button
+                onClick={() => setDeliveryInfoOpen(true)}
+                className="px-4 py-2 border border-white/35 font-micro text-[9.5px] hover:bg-white hover:text-[#0B0A09] transition-colors cursor-pointer"
+              >
+                DELIVERY &amp; RETURNS
               </button>
             </div>
           </div>
@@ -360,11 +372,14 @@ export default function App() {
         onUpdateQty={updateQty}
         onRemove={removeItem}
         onClear={() => setCartItems([])}
+        onOpenDeliveryInfo={() => setDeliveryInfoOpen(true)}
       />
 
       <BespokeModal piece={bespokePiece} onClose={() => setBespokePiece(null)} />
 
       <SizeGuideDrawer open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
+
+      <DeliveryInfoModal open={deliveryInfoOpen} onClose={() => setDeliveryInfoOpen(false)} />
 
       <ShowroomIndexModal
         open={indexOpen}

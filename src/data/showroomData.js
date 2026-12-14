@@ -380,6 +380,8 @@ export const AGBADA_ITEMS = [
     name: 'Artisan Tools Agbada',
     palette: 'Obsidian · Crimson & Silver',
     motif: 'Hand-Embroidered Craftsman Tools & Kufi',
+    priceGHS: 3200,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-craftsman-tools.webp',
     story:
       'Paintbrushes, wrenches, hammers, and set-squares hand-embroidered in silver and crimson across matte obsidian.',
@@ -391,6 +393,8 @@ export const AGBADA_ITEMS = [
     name: 'Regal Ivory & Burgundy',
     palette: 'Warm Ivory · Burgundy & Slate',
     motif: 'Floral Lattice & Embroidered Kufi',
+    priceGHS: 3000,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-ivory-burgundy-medallion.webp',
     story:
       'Dense geometric lattice neckline descending into four interlocking burgundy floral medallions.',
@@ -402,10 +406,12 @@ export const AGBADA_ITEMS = [
     name: 'Stone Grey & Olive Medallion',
     palette: 'Stone Grey · Deep Olive & Silver',
     motif: 'Checkerboard Placket & Four Vertical Florals',
+    priceGHS: 3000,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-stone-grey-olive-front.webp',
     sideImage: '/assets/atelier-agbada/agbada-stone-grey-olive-side.webp',
     story:
-      'Architectural stone-grey ceremonial drape detailed with olive geometric checkerboard stitchwork and four descending floral medallions.',
+      'Tailored stone-grey ceremonial Agbada detailed with olive geometric checkerboard stitchwork and four descending floral medallions.',
   },
   {
     id: 'agbada-silver-eyelets',
@@ -414,9 +420,11 @@ export const AGBADA_ITEMS = [
     name: 'Velvet & Silver Eyelets',
     palette: 'Jet Black · Brushed Silver',
     motif: 'Velvet Placket w/ Metallic Grommets',
+    priceGHS: 3200,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-silver-eyelets.webp',
     story:
-      'Plush black velvet inset traced with silver botanical petals anchored by architectural metal eyelets.',
+      'Plush black velvet inset traced with silver botanical petals finished with bold silver eyelets.',
   },
   {
     id: 'agbada-braided-knot',
@@ -425,6 +433,8 @@ export const AGBADA_ITEMS = [
     name: '3D Braided Gold Relief',
     palette: 'Obsidian · Antique Gold',
     motif: 'Raised Braided Medallion & Beadwork',
+    priceGHS: 3400,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-gold-braided-knot.webp',
     story:
       'Asymmetric gold geometry balanced by a three-dimensional braided knot medallion studded with hand-sewn beads.',
@@ -435,7 +445,9 @@ export const AGBADA_ITEMS = [
     category: 'AGBADA',
     name: 'Sculptural Sage Jacquard',
     palette: 'Cream · Sage & Burnished Gold',
-    motif: 'Concentric Gold-Outlined Relief Swirls',
+    motif: 'Gold-Outlined Swirl Embroidery',
+    priceGHS: 3300,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-cream-sage-gold-swirl-detail.webp',
     story:
       'Heavily textured jacquard embroidery featuring interlocking spiral swirls outlined in luminous metallic gold.',
@@ -447,6 +459,8 @@ export const AGBADA_ITEMS = [
     name: 'Cobalt Ceremonial Vessels',
     palette: 'Slate Grey · Royal Cobalt',
     motif: 'Ornate Ginger Jars & Radiating Stitch',
+    priceGHS: 3200,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-slate-grey-ceremonial-vessels.webp',
     story:
       'Cobalt-and-white ceremonial vessels radiating fine stitched rays across cool slate suiting, with matching Kufi.',
@@ -457,10 +471,12 @@ export const AGBADA_ITEMS = [
     category: 'AGBADA',
     name: 'Crowned Sovereign Tapestry',
     palette: 'Jet Black · Gold & Ochre',
-    motif: 'Artisanal Tapestry Chest Portrait',
+    motif: 'Woven Tapestry Chest Portrait',
+    priceGHS: 3500,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-black-crowned-gorilla.webp',
     story:
-      'Gallery-grade menswear featuring an intricate woven and embroidered portrait of a sovereign crowned in gold.',
+      'Statement menswear featuring an intricate woven and embroidered portrait crowned in gold.',
   },
   {
     id: 'agbada-royal-purple',
@@ -468,10 +484,12 @@ export const AGBADA_ITEMS = [
     category: 'AGBADA',
     name: 'Royal Amethyst Lattice',
     palette: 'Deep Purple · Tonal Lavender',
-    motif: 'Asymmetric Tonal Geometric Weave',
+    motif: 'Tonal Geometric Embroidery',
+    priceGHS: 2900,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-royal-purple-lattice.webp',
     story:
-      'Monochromatic royalty crafted in deep purple with shimmering tonal lavender lattice embroidery.',
+      'Rich deep purple ceremonial Agbada finished with shimmering lavender lattice embroidery.',
   },
   {
     id: 'agbada-gold-stars',
@@ -480,6 +498,8 @@ export const AGBADA_ITEMS = [
     name: 'Celestial Patchwork White',
     palette: 'Crisp White · Gold & Lavender',
     motif: 'Tiled Squares, Tassel & Gold Stars',
+    priceGHS: 3100,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-white-gold-stars-patchwork.webp',
     story:
       'Crisp white ceremonial drape featuring embroidered geometric tiles, a gold lantern tassel, and cascading stars.',
@@ -491,9 +511,11 @@ export const AGBADA_ITEMS = [
     name: 'Ivory Geometric Moto',
     palette: 'Ivory White · Bronze & Silver',
     motif: 'Circular Fan Medallion & Moto Icons',
+    priceGHS: 3100,
+    sizes: ['S', 'M', 'L', 'XL', 'CUSTOM'],
     image: '/assets/atelier-agbada/agbada-white-motorcycle-medallion.webp',
     story:
-      'Classical circular medallion embroidery subverted with twin embroidered motorcycles at the lower corners.',
+      'Classic circular medallion embroidery paired with twin embroidered motorcycles at the lower corners.',
   },
 ];
 
