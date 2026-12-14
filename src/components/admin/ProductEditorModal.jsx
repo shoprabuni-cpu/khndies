@@ -287,8 +287,8 @@ export default function ProductEditorModal({
             </div>
 
             <div className="md:col-span-8 space-y-3.5">
-              <div className="grid grid-cols-3 gap-3">
-                <div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="col-span-2 sm:col-span-1">
                   <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
                     HOMEPAGE SECTION *
                   </label>
