@@ -287,7 +287,7 @@ export default function ProductEditorModal({
             </div>
 
             <div className="md:col-span-8 space-y-3.5">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
                     HOMEPAGE SECTION *
@@ -324,6 +324,20 @@ export default function ProductEditorModal({
                     onChange={(e) => onChange({ ...product, price_ghs: e.target.value })}
                     placeholder={isCustomSection ? 'Made to Order' : '1500'}
                     className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-sm disabled:bg-[#E6E2DA]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-micro text-[8.5px] text-[#433F3A] mb-1">
+                    DISPLAY ORDER
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={product.sort_order ?? 1}
+                    onChange={(e) => onChange({ ...product, sort_order: Number(e.target.value) })}
+                    placeholder="1"
+                    className="w-full h-10 px-3 bg-white border border-[#0D0C0B]/30 text-sm"
                   />
                 </div>
               </div>

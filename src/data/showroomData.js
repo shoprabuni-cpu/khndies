@@ -33,6 +33,18 @@ export function buildWhatsAppUrl(message) {
   return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+// Applies live studio settings loaded from Supabase across all prices & WhatsApp links
+export function applyLiveSettings(settings) {
+  if (!settings) return;
+  if (settings.whatsapp_number) BRAND.whatsappNumber = String(settings.whatsapp_number).replace(/[^\d]/g, '');
+  if (settings.phone_primary) BRAND.phonePrimary = settings.phone_primary;
+  if (settings.phone_secondary) BRAND.phoneSecondary = settings.phone_secondary;
+  if (settings.email) BRAND.email = settings.email;
+  if (settings.rate_usd) CURRENCIES.USD.rate = Number(settings.rate_usd);
+  if (settings.rate_gbp) CURRENCIES.GBP.rate = Number(settings.rate_gbp);
+  if (settings.rate_eur) CURRENCIES.EUR.rate = Number(settings.rate_eur);
+}
+
 // 6 Signature Editorial Looks for the Frameless Continuous-Scrub 3D Lookbook
 export const LOOKBOOK_LOOKS = [
   {

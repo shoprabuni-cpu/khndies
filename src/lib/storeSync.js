@@ -12,6 +12,7 @@ import {
   RESORT_EDITS,
   SIGNATURE_STYLING,
   STUDIO_REELS,
+  applyLiveSettings,
 } from '../data/showroomData';
 
 export const DEFAULT_SETTINGS = {
@@ -219,13 +220,17 @@ export async function fetchLiveStoreData() {
     const mappedProducts =
       !pErr && products?.length ? mapProductRowsToCatalog(products) : DEFAULT_CATALOG;
 
+    const resolvedSettings =
+      !sErr && settingsRow ? { ...DEFAULT_SETTINGS, ...settingsRow } : DEFAULT_SETTINGS;
+    applyLiveSettings(resolvedSettings);
+
     return {
       catalog: {
         ...mappedProducts,
         lookbook: !lErr && looks?.length ? mapLookbookRows(looks) : LOOKBOOK_LOOKS,
         reels: !rErr && reels?.length ? mapReelRows(reels) : STUDIO_REELS,
       },
-      settings: !sErr && settingsRow ? { ...DEFAULT_SETTINGS, ...settingsRow } : DEFAULT_SETTINGS,
+      settings: resolvedSettings,
     };
   } catch {
     return { catalog: DEFAULT_CATALOG, settings: DEFAULT_SETTINGS };
