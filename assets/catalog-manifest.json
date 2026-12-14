@@ -1,0 +1,739 @@
+{
+  "brand": {
+    "name": "Mz-Khandies Kollection",
+    "handle": "@Mz-Khandies Kollections",
+    "tagline": "Designed and Styled by Mz-Khandies",
+    "currency": "GHS",
+    "emblem": "Bare Footprints",
+    "assets": {
+      "footprintsDark": "assets/brand/footprints-dark.svg",
+      "footprintsLight": "assets/brand/footprints-light.svg",
+      "footprintsBronze": "assets/brand/footprints-bronze.svg",
+      "wordmarkDark": "assets/brand/wordmark-dark.svg",
+      "wordmarkLight": "assets/brand/wordmark-light.svg",
+      "bagFull": "assets/brand/bag-full.webp",
+      "bagFront": "assets/brand/bag-front.webp",
+      "bagBack": "assets/brand/bag-back.webp"
+    }
+  },
+  "collections": {
+    "terra": {
+      "name": "TERRA (Three Pieces)",
+      "gender": "Unisex",
+      "priceGHS": 1500,
+      "story": "A blend of elegance, bold simplicity, and the creative spirit that defines Mz-Khandies Kollection. Crafted with purpose. Designed to stand out."
+    },
+    "pieces-of-me": {
+      "name": "PIECES OF ME (Jacket)",
+      "gender": "Unisex",
+      "priceGHS": 1500,
+      "story": "PIECES OF ME is more than a collection. It's every lesson, every setback, every win, every silent prayer, every late night, every risk, and every version of me stitched into fabric. It represents growth, creativity, pain, confidence, and the journey that shaped me. Every piece tells a different part of my story — but together, they make me whole."
+    },
+    "unfolding": {
+      "name": "UNFOLDING (Two Pieces)",
+      "gender": "Unisex / Menswear",
+      "priceGHS": 1500,
+      "story": "A collection about growth, resilience, and the beauty of evolving into who you were created to be."
+    },
+    "agbada": {
+      "name": "AGBADA Atelier",
+      "gender": "Bespoke Menswear",
+      "priceGHS": null,
+      "pricingModel": "Bespoke / Price on Request",
+      "story": "Avant-garde artisanal Agbadas blending heritage silhouettes with conceptual hand-embroidery."
+    },
+    "caps": {
+      "name": "Footprint Caps",
+      "gender": "Unisex",
+      "priceGHS": 150,
+      "story": "Signature embroidered footprint trucker caps & bucket hats."
+    },
+    "ready-to-wear": {
+      "name": "Ready-to-Wear & Two-Piece Co-ords",
+      "gender": "Unisex / Womenswear",
+      "priceGHS": null,
+      "story": "Elevated tailored styling and relaxed resort two-piece knit and crochet co-ord sets."
+    }
+  },
+  "items": [
+    {
+      "id": "hero-pieces-of-me-trio",
+      "title": "PIECES OF ME — Campaign Trio",
+      "collection": "pieces-of-me",
+      "path": "assets/hero/hero-pieces-of-me-trio.webp",
+      "sourceFile": "Screenshot_20261213-190446.jpg",
+      "width": 1080,
+      "height": 716,
+      "sizeKB": 98
+    },
+    {
+      "id": "promo-terra-designed-for-you",
+      "title": "TERRA — Designed For You Promo",
+      "collection": "terra",
+      "path": "assets/hero/promo-terra-designed-for-you.webp",
+      "sourceFile": "Screenshot_20261212-105447.jpg",
+      "width": 1080,
+      "height": 1076,
+      "sizeKB": 116
+    },
+    {
+      "id": "terra-olive-female-seated",
+      "title": "TERRA 3-Piece (Olive) — Seated",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-olive-female-seated.webp",
+      "sourceFile": "Screenshot_20261212-105414.jpg",
+      "width": 1060,
+      "height": 1612,
+      "sizeKB": 54
+    },
+    {
+      "id": "terra-olive-female-full",
+      "title": "TERRA 3-Piece (Olive) — Full Look",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-olive-female-full.webp",
+      "sourceFile": "Screenshot_20261212-105422.jpg",
+      "width": 1080,
+      "height": 1626,
+      "sizeKB": 47
+    },
+    {
+      "id": "terra-olive-female-straps",
+      "title": "TERRA 3-Piece (Olive) — Strap Detail",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-olive-female-straps.webp",
+      "sourceFile": "Screenshot_20261212-105435.jpg",
+      "width": 1080,
+      "height": 1274,
+      "sizeKB": 54
+    },
+    {
+      "id": "terra-olive-male-bucket-hat",
+      "title": "TERRA 3-Piece (Olive) — Unisex Male Look",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-olive-male-bucket-hat.webp",
+      "sourceFile": "Screenshot_20261212-105425.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 104
+    },
+    {
+      "id": "terra-black-male-full",
+      "title": "TERRA 3-Piece (Black) — Full Look",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-black-male-full.webp",
+      "sourceFile": "Screenshot_20261212-105428.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 70
+    },
+    {
+      "id": "terra-black-female-bucket-hat",
+      "title": "TERRA 3-Piece (Black) — Editorial Portrait",
+      "collection": "terra",
+      "path": "assets/collections/terra/terra-black-female-bucket-hat.webp",
+      "sourceFile": "Screenshot_20261212-105431.jpg",
+      "width": 1080,
+      "height": 1512,
+      "sizeKB": 34
+    },
+    {
+      "id": "pom-shoulder-cluster-front",
+      "title": "PIECES OF ME Jacket — Shoulder Cluster (Front)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-shoulder-cluster-front.webp",
+      "sourceFile": "Screenshot_20261213-190405.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 103
+    },
+    {
+      "id": "pom-shoulder-cluster-detail",
+      "title": "PIECES OF ME Jacket — Shoulder Cluster (Detail)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-shoulder-cluster-detail.webp",
+      "sourceFile": "Screenshot_20261213-190412.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 267
+    },
+    {
+      "id": "pom-shoulder-cluster-back",
+      "title": "PIECES OF ME Jacket — Shoulder Cluster (Back)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-shoulder-cluster-back.webp",
+      "sourceFile": "Screenshot_20261213-190435.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 136
+    },
+    {
+      "id": "pom-piped-yoke-front",
+      "title": "PIECES OF ME Jacket — Piped Yoke (Front)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-piped-yoke-front.webp",
+      "sourceFile": "Screenshot_20261213-190421.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 135
+    },
+    {
+      "id": "pom-piped-yoke-red-cap",
+      "title": "PIECES OF ME Jacket — Piped Yoke w/ Red Cap",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-piped-yoke-red-cap.webp",
+      "sourceFile": "Screenshot_20261213-190425.jpg",
+      "width": 1080,
+      "height": 768,
+      "sizeKB": 138
+    },
+    {
+      "id": "pom-piped-yoke-editorial-wide",
+      "title": "PIECES OF ME Jacket — Piped Yoke (Wide)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-piped-yoke-editorial-wide.webp",
+      "sourceFile": "Screenshot_20261213-190442.jpg",
+      "width": 1080,
+      "height": 716,
+      "sizeKB": 122
+    },
+    {
+      "id": "pom-full-front-navy-cap",
+      "title": "PIECES OF ME Jacket — Full Button Front w/ Navy Cap",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-full-front-navy-cap.webp",
+      "sourceFile": "Screenshot_20261213-190428.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 221
+    },
+    {
+      "id": "pom-full-front-standing",
+      "title": "PIECES OF ME Jacket — Full Button Front (Standing)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-full-front-standing.webp",
+      "sourceFile": "Screenshot_20261213-190432.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 203
+    },
+    {
+      "id": "pom-full-front-open-detail",
+      "title": "PIECES OF ME Jacket — Full Button Front (Open Detail)",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-full-front-open-detail.webp",
+      "sourceFile": "Screenshot_20261213-190439.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 160
+    },
+    {
+      "id": "pom-track-jacket-black-editorial",
+      "title": "Footprint Piped Track Jacket — Editorial",
+      "collection": "pieces-of-me",
+      "path": "assets/collections/pieces-of-me/pom-track-jacket-black-editorial.webp",
+      "sourceFile": "Screenshot_20261213-190537.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 95
+    },
+    {
+      "id": "unfolding-hickory-stripe-front",
+      "title": "UNFOLDING Hickory-Stripe Set (Front)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-hickory-stripe-front.webp",
+      "sourceFile": "Screenshot_20261213-190645.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 220
+    },
+    {
+      "id": "unfolding-hickory-stripe-back",
+      "title": "UNFOLDING Hickory-Stripe Set (Back)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-hickory-stripe-back.webp",
+      "sourceFile": "Screenshot_20261213-190648.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 144
+    },
+    {
+      "id": "unfolding-hickory-stripe-pocket-detail",
+      "title": "UNFOLDING Hickory-Stripe Set (Pocket & Patch Detail)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-hickory-stripe-pocket-detail.webp",
+      "sourceFile": "Screenshot_20261213-190642.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 609
+    },
+    {
+      "id": "unfolding-hickory-stripe-patch-detail",
+      "title": "UNFOLDING Hickory-Stripe Set (Leather Patch Detail)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-hickory-stripe-patch-detail.webp",
+      "sourceFile": "Screenshot_20261213-190651.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 400
+    },
+    {
+      "id": "unfolding-safety-pin-full",
+      "title": "UNFOLDING Safety-Pin Denim Set (Full)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-safety-pin-full.webp",
+      "sourceFile": "Screenshot_20261213-190659.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 72
+    },
+    {
+      "id": "unfolding-safety-pin-portrait",
+      "title": "UNFOLDING Safety-Pin Denim Set (Portrait)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-safety-pin-portrait.webp",
+      "sourceFile": "Screenshot_20261213-190656.jpg",
+      "width": 1080,
+      "height": 1508,
+      "sizeKB": 164
+    },
+    {
+      "id": "unfolding-safety-pin-seated",
+      "title": "UNFOLDING Safety-Pin Denim Set (Seated)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-safety-pin-seated.webp",
+      "sourceFile": "Screenshot_20261213-190703.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 104
+    },
+    {
+      "id": "unfolding-contrast-stitch-front",
+      "title": "UNFOLDING Contrast-Stitch Denim Set (Front)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-contrast-stitch-front.webp",
+      "sourceFile": "Screenshot_20261213-190713.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 135
+    },
+    {
+      "id": "unfolding-contrast-stitch-side",
+      "title": "UNFOLDING Contrast-Stitch Denim Set (Side)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-contrast-stitch-side.webp",
+      "sourceFile": "Screenshot_20261213-190706.jpg",
+      "width": 1080,
+      "height": 1436,
+      "sizeKB": 201
+    },
+    {
+      "id": "unfolding-contrast-stitch-detail",
+      "title": "UNFOLDING Contrast-Stitch Denim Set (Craft Detail)",
+      "collection": "unfolding",
+      "path": "assets/collections/unfolding/unfolding-contrast-stitch-detail.webp",
+      "sourceFile": "Screenshot_20261213-190709.jpg",
+      "width": 1080,
+      "height": 1616,
+      "sizeKB": 291
+    },
+    {
+      "id": "agbada-white-motorcycle-medallion",
+      "title": "Ivory White Agbada — Geometric & Moto Embroidery",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-white-motorcycle-medallion.webp",
+      "sourceFile": "Screenshot_20261213-190559.jpg",
+      "width": 1080,
+      "height": 1346,
+      "sizeKB": 99
+    },
+    {
+      "id": "agbada-black-silver-eyelets",
+      "title": "Obsidian Black Agbada — Velvet & Silver Eyelets",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-black-silver-eyelets.webp",
+      "sourceFile": "Screenshot_20261213-190602.jpg",
+      "width": 1080,
+      "height": 1344,
+      "sizeKB": 133
+    },
+    {
+      "id": "agbada-royal-purple-lattice",
+      "title": "Royal Purple Agbada — Tonal Geometric Lattice",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-royal-purple-lattice.webp",
+      "sourceFile": "Screenshot_20261213-190605.jpg",
+      "width": 1080,
+      "height": 1313,
+      "sizeKB": 124
+    },
+    {
+      "id": "agbada-slate-grey-ceremonial-vessels",
+      "title": "Slate Grey Agbada — Cobalt Vessel Embroidery",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-slate-grey-ceremonial-vessels.webp",
+      "sourceFile": "Screenshot_20261213-190608.jpg",
+      "width": 1080,
+      "height": 1344,
+      "sizeKB": 139
+    },
+    {
+      "id": "agbada-black-craftsman-tools",
+      "title": "Obsidian Black Agbada — Atelier Craftsman Tools",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-black-craftsman-tools.webp",
+      "sourceFile": "Screenshot_20261213-190612.jpg",
+      "width": 1080,
+      "height": 1347,
+      "sizeKB": 93
+    },
+    {
+      "id": "agbada-cream-sage-gold-swirl-detail",
+      "title": "Sage & Gold Agbada — Sculptural Swirl Close-Up",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-cream-sage-gold-swirl-detail.webp",
+      "sourceFile": "Screenshot_20261213-190616.jpg",
+      "width": 1080,
+      "height": 1170,
+      "sizeKB": 279
+    },
+    {
+      "id": "agbada-black-gold-braided-knot",
+      "title": "Obsidian Black Agbada — 3D Braided Gold Medallion",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-black-gold-braided-knot.webp",
+      "sourceFile": "Screenshot_20261213-190619.jpg",
+      "width": 1080,
+      "height": 1346,
+      "sizeKB": 84
+    },
+    {
+      "id": "agbada-ivory-burgundy-medallion",
+      "title": "Ivory & Burgundy Agbada — Regal Floral Medallion",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-ivory-burgundy-medallion.webp",
+      "sourceFile": "Screenshot_20261213-190622.jpg",
+      "width": 1056,
+      "height": 1584,
+      "sizeKB": 118
+    },
+    {
+      "id": "agbada-white-gold-stars-patchwork",
+      "title": "Crisp White Agbada — Gold Star & Patchwork Panel",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-white-gold-stars-patchwork.webp",
+      "sourceFile": "Screenshot_20261213-190626.jpg",
+      "width": 1080,
+      "height": 1300,
+      "sizeKB": 72
+    },
+    {
+      "id": "agbada-black-crowned-gorilla",
+      "title": "Obsidian Black Agbada — Crowned Ape Statement Panel",
+      "collection": "agbada",
+      "path": "assets/atelier-agbada/agbada-black-crowned-gorilla.webp",
+      "sourceFile": "Screenshot_20261213-190630.jpg",
+      "width": 1080,
+      "height": 1346,
+      "sizeKB": 78
+    },
+    {
+      "id": "caps-footprint-collection-flatlay",
+      "title": "Signature Footprint Trucker Caps (6 Colorways)",
+      "collection": "caps",
+      "path": "assets/caps/caps-footprint-collection-flatlay.webp",
+      "sourceFile": "Screenshot_20261213-190540.jpg",
+      "width": 1080,
+      "height": 1437,
+      "sizeKB": 516
+    },
+    {
+      "id": "rtw-ivory-tailored-twopiece-editorial",
+      "title": "Designed & Styled — Ivory Tailored 2-Piece",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/rtw-ivory-tailored-twopiece-editorial.webp",
+      "sourceFile": "Screenshot_20261212-105548.jpg",
+      "width": 1080,
+      "height": 1346,
+      "sizeKB": 82
+    },
+    {
+      "id": "coord-floral-crochet-lavender-purple",
+      "title": "Floral Crochet Co-ord — Lavender & Deep Purple",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-floral-crochet-lavender-purple.webp",
+      "sourceFile": "Screenshot_20261212-105501.jpg",
+      "width": 1080,
+      "height": 1077,
+      "sizeKB": 270
+    },
+    {
+      "id": "coord-floral-crochet-forest-green",
+      "title": "Floral Crochet Co-ord — Forest Green",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-floral-crochet-forest-green.webp",
+      "sourceFile": "Screenshot_20261212-105506.jpg",
+      "width": 1080,
+      "height": 1077,
+      "sizeKB": 265
+    },
+    {
+      "id": "coord-floral-crochet-black-pink",
+      "title": "Floral Crochet Co-ord — Black & Vivid Floral",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-floral-crochet-black-pink.webp",
+      "sourceFile": "Screenshot_20261212-105516.jpg",
+      "width": 1080,
+      "height": 1076,
+      "sizeKB": 211
+    },
+    {
+      "id": "coord-ribbed-halfzip-white",
+      "title": "Ribbed Knit Half-Zip Co-ord — All White",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-ribbed-halfzip-white.webp",
+      "sourceFile": "Screenshot_20261212-105503.jpg",
+      "width": 1080,
+      "height": 1077,
+      "sizeKB": 160
+    },
+    {
+      "id": "coord-striped-halfzip-white-brown",
+      "title": "Striped Knit Half-Zip Co-ord — White & Espresso",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-striped-halfzip-white-brown.webp",
+      "sourceFile": "Screenshot_20261212-105510.jpg",
+      "width": 1080,
+      "height": 1076,
+      "sizeKB": 169
+    },
+    {
+      "id": "coord-striped-polo-burgundy-black",
+      "title": "Striped Knit Polo Co-ord — Burgundy & Black",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-striped-polo-burgundy-black.webp",
+      "sourceFile": "Screenshot_20261212-105513.jpg",
+      "width": 1080,
+      "height": 1104,
+      "sizeKB": 89
+    },
+    {
+      "id": "coord-ribbed-camp-slate-blue-detail",
+      "title": "Ribbed Camp Shirt — Slate Blue Fabric Detail",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-ribbed-camp-slate-blue-detail.webp",
+      "sourceFile": "Screenshot_20261212-105518.jpg",
+      "width": 1080,
+      "height": 1073,
+      "sizeKB": 331
+    },
+    {
+      "id": "coord-waffle-vneck-sky-blue",
+      "title": "Waffle Knit V-Neck Co-ord — Sky Blue",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-waffle-vneck-sky-blue.webp",
+      "sourceFile": "Screenshot_20261212-105522.jpg",
+      "width": 1080,
+      "height": 1076,
+      "sizeKB": 154
+    },
+    {
+      "id": "coord-ribbed-halfzip-cream-caramel",
+      "title": "Ribbed Knit Half-Zip Co-ord — Cream & Caramel",
+      "collection": "ready-to-wear",
+      "path": "assets/ready-to-wear/coord-ribbed-halfzip-cream-caramel.webp",
+      "sourceFile": "Screenshot_20261212-105525.jpg",
+      "width": 1080,
+      "height": 1076,
+      "sizeKB": 124
+    }
+  ],
+  "icons": [
+    "assets/icons/hanger.svg",
+    "assets/icons/measuring-tape.svg",
+    "assets/icons/bag.svg",
+    "assets/icons/whatsapp.svg",
+    "assets/icons/drag-arrows.svg",
+    "assets/icons/zoom-loupe.svg",
+    "assets/icons/sparkles-bespoke.svg",
+    "assets/icons/momo-card.svg",
+    "assets/icons/return-to-rail.svg"
+  ],
+  "railItems": [
+    {
+      "id": "rail-pom-piped-yoke",
+      "title": "PIECES OF ME — Piped Yoke Jacket",
+      "collection": "pieces-of-me",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Boxy cropped raw-indigo short-sleeve denim zip jacket with white chest & sleeve piping and hand-sewn multicolor buttons across the yoke.",
+      "railImage": "assets/rail/rail-pom-piped-yoke.webp",
+      "editorialRef": "assets/collections/pieces-of-me/pom-piped-yoke-front.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 85
+    },
+    {
+      "id": "rail-pom-full-buttons",
+      "title": "PIECES OF ME — Full-Front Button Jacket",
+      "collection": "pieces-of-me",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Signature raw-indigo cropped denim zip jacket densely embellished edge-to-edge with assorted colorful buttons representing every chapter of the journey.",
+      "railImage": "assets/rail/rail-pom-full-buttons.webp",
+      "editorialRef": "assets/collections/pieces-of-me/pom-full-front-standing.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 102
+    },
+    {
+      "id": "rail-terra-olive-vest",
+      "title": "TERRA — Architectural Draped Vest (Olive)",
+      "collection": "terra",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Unisex olive-khaki structured tabard vest with elongated side straps and embroidered white footprints emblem. Sold as the 3-piece TERRA set.",
+      "railImage": "assets/rail/rail-terra-olive-vest.webp",
+      "editorialRef": "assets/collections/terra/terra-olive-female-full.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 60
+    },
+    {
+      "id": "rail-terra-black-vest",
+      "title": "TERRA — Architectural Draped Vest (Obsidian)",
+      "collection": "terra",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Unisex matte jet-black cropped draped tabard vest with flowing side straps and crisp white footprints emblem. Sold as the 3-piece TERRA set.",
+      "railImage": "assets/rail/rail-terra-black-vest.webp",
+      "editorialRef": "assets/collections/terra/terra-black-male-full.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 37
+    },
+    {
+      "id": "rail-unfolding-hickory",
+      "title": "UNFOLDING — Hickory-Stripe Overshirt",
+      "collection": "unfolding",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Indigo hickory-stripe boxy zip overshirt featuring a reversed raw-frayed layered pocket, four white buttons, and stitched leather footprint hem patch.",
+      "railImage": "assets/rail/rail-unfolding-hickory.webp",
+      "editorialRef": "assets/collections/unfolding/unfolding-hickory-stripe-front.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 119
+    },
+    {
+      "id": "rail-unfolding-safety-pin",
+      "title": "UNFOLDING — Safety-Pin Denim Overshirt",
+      "collection": "unfolding",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Structured dark raw-indigo short-sleeve overshirt accented with crisp contrast stitching and hand-placed metallic silver safety pins & rings.",
+      "railImage": "assets/rail/rail-unfolding-safety-pin.webp",
+      "editorialRef": "assets/collections/unfolding/unfolding-safety-pin-full.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 87
+    },
+    {
+      "id": "rail-track-jacket-black",
+      "title": "Footprint Piped Track Jacket (Black)",
+      "collection": "pieces-of-me",
+      "priceGHS": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Matte jet-black zip-up track jacket with crisp white architectural piping along the sleeves and signature embroidered bare-footprints chest emblem.",
+      "railImage": "assets/rail/rail-track-jacket-black.webp",
+      "editorialRef": "assets/collections/pieces-of-me/pom-track-jacket-black-editorial.webp",
+      "width": 780,
+      "height": 1000,
+      "hookPivot": {
+        "xPercent": 50,
+        "yPx": 30
+      },
+      "sizeKB": 63
+    }
+  ],
+  "pitchMockups": [
+    {
+      "id": "mockup-floral-crochet-forest-green",
+      "title": "Floral Crochet Resort Co-ord — Forest Green (Editorial Pitch Mockup)",
+      "path": "assets/ready-to-wear/mockups/mockup-floral-crochet-forest-green.webp",
+      "sourceFlatlay": "assets/ready-to-wear/coord-floral-crochet-forest-green.webp",
+      "isPitchMockup": true,
+      "width": 832,
+      "height": 1248,
+      "sizeKB": 141
+    },
+    {
+      "id": "mockup-striped-halfzip-white-brown",
+      "title": "Striped Half-Zip Knit Co-ord — White & Espresso (Editorial Pitch Mockup)",
+      "path": "assets/ready-to-wear/mockups/mockup-striped-halfzip-white-brown.webp",
+      "sourceFlatlay": "assets/ready-to-wear/coord-striped-halfzip-white-brown.webp",
+      "isPitchMockup": true,
+      "width": 832,
+      "height": 1248,
+      "sizeKB": 62
+    }
+  ]
+}

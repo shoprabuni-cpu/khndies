@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Left Footprint (slightly forward/higher) -->
+  <g fill="#121212">
+    <!-- Left toes -->
+    <ellipse cx="44" cy="18" rx="4.2" ry="5.5" transform="rotate(-8 44 18)"/>
+    <ellipse cx="34.5" cy="21" rx="2.8" ry="4" transform="rotate(-12 34.5 21)"/>
+    <ellipse cx="27.5" cy="25.5" rx="2.4" ry="3.5" transform="rotate(-16 27.5 25.5)"/>
+    <ellipse cx="22" cy="31.5" rx="2.1" ry="3" transform="rotate(-20 22 31.5)"/>
+    <ellipse cx="18.5" cy="38.5" rx="1.8" ry="2.5" transform="rotate(-24 18.5 38.5)"/>
+    <!-- Left sole & heel -->
+    <path d="M47 29 C52 36, 50 47, 45 55 C41 62, 43 70, 45 78 C46.5 85, 42 93, 35 93 C28 93, 24 86, 25 77 C26 68, 25 60, 22 52 C19 44, 24 34, 33 30 C39 27, 44 26, 47 29 Z"/>
+  </g>
+  <!-- Right Footprint (slightly staggered lower) -->
+  <g fill="#121212">
+    <!-- Right toes -->
+    <ellipse cx="76" cy="30" rx="4.2" ry="5.5" transform="rotate(8 76 30)"/>
+    <ellipse cx="85.5" cy="33" rx="2.8" ry="4" transform="rotate(12 85.5 33)"/>
+    <ellipse cx="92.5" cy="37.5" rx="2.4" ry="3.5" transform="rotate(16 92.5 37.5)"/>
+    <ellipse cx="98" cy="43.5" rx="2.1" ry="3" transform="rotate(20 98 43.5)"/>
+    <ellipse cx="101.5" cy="50.5" rx="1.8" ry="2.5" transform="rotate(24 101.5 50.5)"/>
+    <!-- Right sole & heel -->
+    <path d="M73 41 C68 48, 70 59, 75 67 C79 74, 77 82, 75 90 C73.5 97, 78 105, 85 105 C92 105, 96 98, 95 89 C94 80, 95 72, 98 64 C101 56, 96 46, 87 42 C81 39, 76 38, 73 41 Z"/>
+  </g>
+</svg>

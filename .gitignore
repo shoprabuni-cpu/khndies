@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Local reference screenshots, recordings & raw staging folder
+/*.jpg
+/*.jpeg
+/*.png
+/*.mp4
+/*.mov
+assets/new files/

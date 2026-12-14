@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas-alabaster: #F2EFEA;
+    --canvas-obsidian: #0B0A09;
+    --ink-black: #0D0C0B;
+    --ink-secondary: #433F3A;
+    --hairline: rgba(13, 12, 11, 0.18);
+    --crimson: #B92828;
+  }
+
+  html {
+    background-color: var(--canvas-alabaster);
+    color: var(--ink-black);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background-color: var(--canvas-alabaster);
+    color: var(--ink-black);
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-safe-dock {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+.font-grotesque {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  letter-spacing: -0.038em;
+}
+
+.font-micro {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hanger-pivot {
+  transform-origin: 50% 2.8%;
+  will-change: transform;
+}
+
+/* Custom magnetic cursor only inside slide/view/zoom stages, keeping buttons clearly clickable */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor="SLIDE"],
+  [data-cursor="VIEW"],
+  [data-cursor="ZOOM"] {
+    cursor: none !important;
+  }
+}
