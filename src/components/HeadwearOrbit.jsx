@@ -15,8 +15,9 @@ import { MaskedHeading, EditorialRise } from './ShowroomReveal';
  * auto-stepping from cap to cap, pausing gracefully on hover, draggable by pointer,
  * and clickable to swing any cap straight to the front spotlight.
  */
-export default function HeadwearOrbit({ currency, onAddToBag }) {
-  const total = HEADWEAR_PEDESTAL.length;
+export default function HeadwearOrbit({ currency, items: propItems, onAddToBag }) {
+  const caps = propItems && propItems.length ? propItems : HEADWEAR_PEDESTAL;
+  const total = caps.length;
 
   const [angle, setAngle] = useState(0); // continuous orbital index float (0 .. total)
   const [autoPlay, setAutoPlay] = useState(true);
@@ -70,7 +71,7 @@ export default function HeadwearOrbit({ currency, onAddToBag }) {
   }, []);
 
   const activeIdx = ((Math.round(angle) % total) + total) % total;
-  const activeCap = HEADWEAR_PEDESTAL[activeIdx];
+  const activeCap = caps[activeIdx] || caps[0];
 
   useEffect(() => {
     if (activeIdx !== lastActiveRef.current) {
@@ -188,8 +189,8 @@ export default function HeadwearOrbit({ currency, onAddToBag }) {
               className="pointer-events-none absolute w-[48%] max-w-[300px] h-[36px] rounded-[50%] bg-[#0D0C0B]/10 blur-xl bottom-10"
             />
 
-            {/* 7 Orbiting Transparent Headwear Cutouts */}
-            {HEADWEAR_PEDESTAL.map((cap, idx) => {
+            {/* Orbiting Transparent Headwear Cutouts */}
+            {caps.map((cap, idx) => {
               const theta = ((idx - angle) / total) * Math.PI * 2;
               const sinT = Math.sin(theta);
               const cosT = Math.cos(theta); // +1 = dead front spotlight, -1 = far rear of orbit
@@ -279,7 +280,7 @@ export default function HeadwearOrbit({ currency, onAddToBag }) {
           {/* Colorway Orbit Dots (Horizontal Thumb-Swipe Rail on Mobile, Wrap on Desktop) */}
           <div className="mt-6 pt-5 border-t border-[#0D0C0B]/20">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
-              {HEADWEAR_PEDESTAL.map((cap, idx) => {
+              {caps.map((cap, idx) => {
                 const selected = idx === activeIdx;
                 return (
                   <button

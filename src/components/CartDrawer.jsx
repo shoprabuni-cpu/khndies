@@ -2,24 +2,19 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus, Trash2, CheckCircle2, ArrowLeft, Lock, Truck } from 'lucide-react';
 import { CURRENCIES, formatPrice, buildWhatsAppUrl } from '../data/showroomData';
+import { recordStoreOrder, DEFAULT_SETTINGS } from '../lib/storeSync';
 
 // Public key only — NEVER place a Paystack Secret Key (sk_*) in browser/frontend code!
 const PAYSTACK_PUBLIC_KEY =
   import.meta.env.VITE_PAYSTACK_PUBLIC_KEY ||
   'pk_test_a77f271d0cc1a4944e4dc083228e7d58ecd0ef05';
 
-const DELIVERY_OPTIONS = [
-  { id: 'accra', label: 'Accra Delivery (Same / Next Day)', feeGHS: 50 },
-  { id: 'ghana', label: 'Outside Accra (1–3 Days)', feeGHS: 100 },
-  { id: 'worldwide', label: 'Worldwide — DHL Express (4–7 Days)', feeGHS: 450 },
-  { id: 'pickup', label: 'Pickup at Accra Studio', feeGHS: 0 },
-];
-
 export default function CartDrawer({
   open,
   onClose,
   items,
   currency,
+  settings = DEFAULT_SETTINGS,
   onCurrencyChange,
   onUpdateQty,
   onRemove,
@@ -37,9 +32,28 @@ export default function CartDrawer({
   const [payError, setPayError] = useState('');
   const [receipt, setReceipt] = useState(null);
 
+  const deliveryOptions = [
+    {
+      id: 'accra',
+      label: 'Accra Delivery (Same / Next Day)',
+      feeGHS: Number(settings?.delivery_accra_ghs ?? 50),
+    },
+    {
+      id: 'ghana',
+      label: 'Outside Accra (1–3 Days)',
+      feeGHS: Number(settings?.delivery_ghana_ghs ?? 100),
+    },
+    {
+      id: 'worldwide',
+      label: 'Worldwide — DHL Express (4–7 Days)',
+      feeGHS: Number(settings?.delivery_worldwide_ghs ?? 450),
+    },
+    { id: 'pickup', label: 'Pickup at Accra Studio', feeGHS: 0 },
+  ];
+
   const subtotalGHS = items.reduce((sum, it) => sum + it.priceGHS * it.qty, 0);
   const selectedDelivery =
-    DELIVERY_OPTIONS.find((d) => d.id === deliveryId) || DELIVERY_OPTIONS[0];
+    deliveryOptions.find((d) => d.id === deliveryId) || deliveryOptions[0];
   const grandTotalGHS = subtotalGHS + selectedDelivery.feeGHS;
 
   const handleClose = () => {
@@ -52,8 +66,25 @@ export default function CartDrawer({
   };
 
   const handleWhatsAppCheckout = () => {
+    const waRef = `MZK-WA-${Date.now().toString().slice(-6)}`;
+    // Also record order into Supabase Admin Portal so studio tracks WhatsApp orders too
+    recordStoreOrder({
+      reference: waRef,
+      customerName: customer.name?.trim() || 'WhatsApp Customer',
+      customerEmail: customer.email?.trim() || null,
+      customerPhone: customer.phone?.trim() || 'Via WhatsApp',
+      deliveryMethod: selectedDelivery.label,
+      deliveryAddress: customer.address?.trim() || null,
+      items,
+      subtotalGHS,
+      deliveryFeeGHS: selectedDelivery.feeGHS,
+      totalGHS: grandTotalGHS,
+      paymentMethod: 'whatsapp',
+      paymentStatus: 'pending',
+    });
+
     const lines = [
-      `Hello Mz-Khandies Kollection! I'd like to place an order:`,
+      `Hello Mz-Khandies Kollection! I'd like to place an order (${waRef}):`,
       '',
       ...items.map(
         (it, idx) =>
@@ -118,6 +149,22 @@ export default function CartDrawer({
         ],
       },
       callback: (response) => {
+        const orderRecord = {
+          reference: response.reference,
+          customerName: customer.name.trim(),
+          customerEmail: customer.email.trim(),
+          customerPhone: customer.phone.trim(),
+          deliveryMethod: selectedDelivery.label,
+          deliveryAddress: customer.address.trim() || 'Studio Pickup',
+          items: orderItemsSnapshot,
+          subtotalGHS,
+          deliveryFeeGHS: selectedDelivery.feeGHS,
+          totalGHS: grandTotalGHS,
+          paymentMethod: 'paystack',
+          paymentStatus: 'paid',
+        };
+        recordStoreOrder(orderRecord);
+
         setReceipt({
           reference: response.reference,
           totalGHS: grandTotalGHS,
@@ -410,7 +457,7 @@ export default function CartDrawer({
                       DELIVERY METHOD
                     </label>
                     <div className="space-y-1.5">
-                      {DELIVERY_OPTIONS.map((opt) => (
+                      {deliveryOptions.map((opt) => (
                         <button
                           key={opt.id}
                           type="button"

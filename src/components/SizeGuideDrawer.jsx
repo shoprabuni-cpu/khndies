@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Ruler } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/showroomData';
+import { recordCustomOrder } from '../lib/storeSync';
 
 const SIZE_CHART = [
   { size: 'S', chestCm: '96–102', chestIn: '38–40', shoulderCm: '45', shoulderIn: '17.7', waistCm: '76–81', waistIn: '30–32', lengthCm: '66', lengthIn: '26.0' },
@@ -27,6 +28,21 @@ export default function SizeGuideDrawer({ open, onClose }) {
 
   const handleSendMeasurements = (e) => {
     e.preventDefault();
+
+    // Save custom measurements directly into Supabase Admin Portal
+    recordCustomOrder({
+      requestType: 'measurements',
+      designName: form.piece.trim() || 'Custom Fit Measurements',
+      clientName: form.name.trim(),
+      measurements: {
+        unit: unit.toUpperCase(),
+        chest: form.chest ? `${form.chest} ${unit}` : '',
+        shoulder: form.shoulder ? `${form.shoulder} ${unit}` : '',
+        waist: form.waist ? `${form.waist} ${unit}` : '',
+        height: form.height || '',
+      },
+    });
+
     const lines = [
       'Hello Mz-Khandies Kollection Studio! Here are my custom fit measurements:',
       `• Name: ${form.name || 'Not provided'}`,

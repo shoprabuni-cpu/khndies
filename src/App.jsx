@@ -20,6 +20,7 @@ import ShowroomIndexModal from './components/ShowroomIndexModal';
 import DeliveryInfoModal from './components/DeliveryInfoModal';
 import { BRAND, buildWhatsAppUrl } from './data/showroomData';
 import { showroomSound } from './utils/soundEngine';
+import { DEFAULT_CATALOG, DEFAULT_SETTINGS, fetchLiveStoreData } from './lib/storeSync';
 
 const ROOM_IDS = ['lookbook', 'the-rail', 'atelier', 'kaftans', 'headwear', 'reels'];
 
@@ -36,8 +37,23 @@ export default function App() {
   const [activeRoom, setActiveRoom] = useState('lookbook');
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [sheetLockCount, setSheetLockCount] = useState(0);
+  const [liveCatalog, setLiveCatalog] = useState(DEFAULT_CATALOG);
+  const [liveSettings, setLiveSettings] = useState(DEFAULT_SETTINGS);
 
   const lenisRef = useRef(null);
+
+  // Hydrate live products & store settings from Supabase in background (instant local render first!)
+  useEffect(() => {
+    let mounted = true;
+    fetchLiveStoreData().then(({ catalog, settings }) => {
+      if (!mounted) return;
+      setLiveCatalog(catalog);
+      setLiveSettings(settings);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleLockScroll = useCallback((locked) => {
     setSheetLockCount((c) => Math.max(0, c + (locked ? 1 : -1)));
@@ -213,6 +229,12 @@ export default function App() {
       />
 
       <main>
+        {liveSettings.announcement_text && (
+          <div className="fixed top-[52px] md:top-15 left-0 right-0 z-40 bg-[#B92828] text-white text-center py-1.5 px-4 font-micro text-[9.5px] font-bold">
+            {liveSettings.announcement_text}
+          </div>
+        )}
+
         <LookbookStage
           currency={currency}
           onAddToBag={addSingleItem}
@@ -222,22 +244,34 @@ export default function App() {
 
         <TheRail
           currency={currency}
+          items={liveCatalog.rail}
           onAddToBag={addSingleItem}
           onOpenSizeGuide={() => setSizeGuideOpen(true)}
           onLockScroll={handleLockScroll}
         />
 
         <AgbadaAtelier
+          items={liveCatalog.agbada}
           onRequestBespoke={(piece) => setBespokePiece(piece)}
           onLockScroll={handleLockScroll}
         />
 
-        <KaftanHouse onRequestBespoke={(piece) => setBespokePiece(piece)} />
+        <KaftanHouse
+          items={liveCatalog.kaftan}
+          onRequestBespoke={(piece) => setBespokePiece(piece)}
+        />
 
         {/* Velocity-Reactive Kinetic Brand Ribbon */}
         <KineticRibbon />
 
-        <ResortAndCaps currency={currency} onAddToBag={addSingleItem} />
+        <ResortAndCaps
+          currency={currency}
+          headwearItems={liveCatalog.headwear}
+          streetwearItems={liveCatalog.streetwear}
+          resortItems={liveCatalog.resort}
+          stylingFeature={liveCatalog.styling}
+          onAddToBag={addSingleItem}
+        />
 
         <StudioReels onLockScroll={handleLockScroll} />
       </main>
@@ -355,7 +389,15 @@ export default function App() {
           <span>
             © {new Date().getFullYear()} {BRAND.fullName}
           </span>
-          <span>FB · TIKTOK · IG — {BRAND.handle}</span>
+          <div className="flex items-center gap-4">
+            <span>FB · TIKTOK · IG — {BRAND.handle}</span>
+            <a
+              href="/admin"
+              className="text-white/55 hover:text-white transition-colors underline underline-offset-4"
+            >
+              STUDIO LOGIN
+            </a>
+          </div>
         </div>
       </footer>
 
@@ -366,6 +408,7 @@ export default function App() {
         onClose={() => setBagOpen(false)}
         items={cartItems}
         currency={currency}
+        settings={liveSettings}
         onCurrencyChange={setCurrency}
         onUpdateQty={updateQty}
         onRemove={removeItem}
@@ -383,6 +426,7 @@ export default function App() {
         open={indexOpen}
         onClose={() => setIndexOpen(false)}
         currency={currency}
+        catalog={liveCatalog}
         onAddToBag={addSingleItem}
         onRequestBespoke={(piece) => setBespokePiece(piece)}
       />

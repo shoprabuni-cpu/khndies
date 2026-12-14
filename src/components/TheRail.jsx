@@ -11,7 +11,13 @@ import { MaskedHeading, LUXURY_EASE } from './ShowroomReveal';
  * Clicking any garment opens the in-place focus stage featuring a 3-View Spatial Drag Carousel
  * (Center active view + softly fainted flanking On-Body & Detail views you can drag or tap!).
  */
-export default function TheRail({ currency, onAddToBag, onOpenSizeGuide, onLockScroll }) {
+export default function TheRail({
+  currency,
+  items = RAIL_ITEMS,
+  onAddToBag,
+  onOpenSizeGuide,
+  onLockScroll,
+}) {
   const [selectedItem, setSelectedItem] = useState(null);
   const [focusScrub, setFocusScrub] = useState(0); // continuous 0..2 carousel float (0=Hanger, 1=On Body, 2=Detail)
   const [selectedSize, setSelectedSize] = useState('M');
@@ -229,7 +235,7 @@ export default function TheRail({ currency, onAddToBag, onOpenSizeGuide, onLockS
         <span className="font-micro text-[9.5px] sm:text-[11px] text-[#2F2C28]">
           {selectedItem
             ? selectedItem.collection
-            : `${String(RAIL_ITEMS.length).padStart(2, '0')} OUTFITS ON THE RAIL · TAP ANY PIECE TO VIEW`}
+            : `${String(items.length).padStart(2, '0')} OUTFITS ON THE RAIL · TAP ANY PIECE TO VIEW`}
         </span>
 
         {!selectedItem ? (
@@ -294,7 +300,7 @@ export default function TheRail({ currency, onAddToBag, onOpenSizeGuide, onLockS
             onScroll={() => triggerSway(6)}
             className="relative z-20 flex items-start gap-1.5 sm:gap-2 md:gap-3 overflow-x-auto no-scrollbar px-3.5 sm:px-6 md:px-10 pt-0 pb-6 md:pb-10 select-none"
           >
-            {RAIL_ITEMS.map((item, idx) => (
+            {items.map((item, idx) => (
               <motion.button
                 key={item.id}
                 data-cursor="VIEW"

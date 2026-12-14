@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/showroomData';
+import { recordCustomOrder } from '../lib/storeSync';
 
 export default function BespokeModal({ piece, onClose }) {
   const [clientName, setClientName] = useState('');
+  const [clientPhone, setClientPhone] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [baseColor, setBaseColor] = useState('Same color as photo');
   const [notes, setNotes] = useState('');
@@ -15,11 +17,26 @@ export default function BespokeModal({ piece, onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!piece) return;
+
+    // Save custom fitting directly into Supabase Admin Portal
+    recordCustomOrder({
+      requestType: isKaftan ? 'kaftan' : 'agbada',
+      designCode: piece.code,
+      designName: piece.name,
+      designImage: piece.image,
+      clientName: clientName.trim(),
+      clientPhone: clientPhone.trim() || null,
+      preferredColor: baseColor,
+      eventDate: eventDate || null,
+      notes: notes.trim() || null,
+    });
+
     const msg = [
       `Hello Mz-Khandies Kollection!`,
       `I would like to order a custom ${pieceType}:`,
       `• Design: ${pieceType.toUpperCase()} NO. ${piece.code} — ${piece.name}`,
       `• Name: ${clientName || 'Not provided'}`,
+      clientPhone ? `• Phone: ${clientPhone}` : null,
       `• Preferred Color: ${baseColor}`,
       `• Event Date: ${eventDate || 'Flexible'}`,
       notes ? `• Measurements / Notes: ${notes}` : null,
@@ -79,18 +96,33 @@ export default function BespokeModal({ piece, onClose }) {
                 </h3>
               </div>
 
-              <div>
-                <label className="block font-micro text-[8.5px] text-[#9A958C] mb-1.5">
-                  YOUR NAME
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  placeholder="Kwame Mensah"
-                  className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-micro text-[8.5px] text-[#9A958C] mb-1.5">
+                    YOUR NAME *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="Kwame Mensah"
+                    className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white"
+                  />
+                </div>
+                <div>
+                  <label className="block font-micro text-[8.5px] text-[#9A958C] mb-1.5">
+                    PHONE / WHATSAPP *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={clientPhone}
+                    onChange={(e) => setClientPhone(e.target.value)}
+                    placeholder="+233 54 000 0000"
+                    className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

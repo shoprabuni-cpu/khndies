@@ -10,8 +10,12 @@ import { MaskedHeading, EditorialRise, LUXURY_EASE } from './ShowroomReveal';
  * Dedicated exclusively to ceremonial chrome-mannequin Agbadas with Adaptive Ambient Vault Lighting,
  * Front / 3/4 Side angle toggle where available, and live 2.4x Embroidery Zoom Loupe.
  */
-export default function AgbadaAtelier({ onRequestBespoke, onLockScroll }) {
-  const items = AGBADA_ITEMS;
+export default function AgbadaAtelier({
+  items: propItems,
+  onRequestBespoke,
+  onLockScroll,
+}) {
+  const items = propItems && propItems.length ? propItems : AGBADA_ITEMS;
   const total = items.length;
 
   const [scrub, setScrub] = useState(0);

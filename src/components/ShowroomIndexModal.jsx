@@ -31,6 +31,7 @@ export default function ShowroomIndexModal({
   open,
   onClose,
   currency,
+  catalog: liveCatalog,
   onAddToBag,
   onRequestBespoke,
 }) {
@@ -39,8 +40,16 @@ export default function ShowroomIndexModal({
   const [addedId, setAddedId] = useState(null);
 
   const catalog = useMemo(() => {
+    const rail = liveCatalog?.rail || RAIL_ITEMS;
+    const agbada = liveCatalog?.agbada || AGBADA_ITEMS;
+    const kaftan = liveCatalog?.kaftan || KAFTAN_ITEMS;
+    const headwear = liveCatalog?.headwear || HEADWEAR_PEDESTAL;
+    const streetwear = liveCatalog?.streetwear || STREETWEAR_DROPS;
+    const resort = liveCatalog?.resort || [...RESORT_MORPH_SETS, ...RESORT_EDITS];
+    const styling = liveCatalog?.styling || SIGNATURE_STYLING;
+
     return [
-      ...RAIL_ITEMS.map((it) => ({
+      ...rail.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'rail',
@@ -48,9 +57,9 @@ export default function ShowroomIndexModal({
         priceGHS: it.priceGHS,
         image: it.railImage,
         isCutout: true,
-        defaultSize: 'M',
+        defaultSize: it.sizes?.[0] || 'M',
       })),
-      ...AGBADA_ITEMS.map((it) => ({
+      ...agbada.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'agbada',
@@ -60,7 +69,7 @@ export default function ShowroomIndexModal({
         isCutout: false,
         customOrderPiece: it,
       })),
-      ...KAFTAN_ITEMS.map((it) => ({
+      ...kaftan.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'kaftans',
@@ -70,7 +79,7 @@ export default function ShowroomIndexModal({
         isCutout: false,
         customOrderPiece: it,
       })),
-      ...HEADWEAR_PEDESTAL.map((it) => ({
+      ...headwear.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'headwear',
@@ -80,7 +89,7 @@ export default function ShowroomIndexModal({
         isCutout: true,
         defaultSize: 'OS',
       })),
-      ...STREETWEAR_DROPS.map((it) => ({
+      ...streetwear.map((it) => ({
         id: it.id,
         name: it.name,
         category: 'streetwear',
@@ -88,9 +97,9 @@ export default function ShowroomIndexModal({
         priceGHS: it.priceGHS,
         image: it.image,
         isCutout: true,
-        defaultSize: 'M',
+        defaultSize: it.sizes?.[0] || 'M',
       })),
-      ...[...RESORT_MORPH_SETS, ...RESORT_EDITS, SIGNATURE_STYLING].map((it) => ({
+      ...[...resort, styling].map((it) => ({
         id: it.id,
         name: it.name,
         category: 'resort',
@@ -98,10 +107,10 @@ export default function ShowroomIndexModal({
         priceGHS: it.priceGHS,
         image: it.image,
         isCutout: false,
-        defaultSize: 'M',
+        defaultSize: it.sizes?.[0] || 'M',
       })),
     ];
-  }, []);
+  }, [liveCatalog]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

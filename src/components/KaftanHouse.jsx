@@ -14,7 +14,8 @@ import { MaskedHeading, DrawHairline, EditorialRise, LUXURY_EASE } from './Showr
  * Mobile: Crisp 2-column editorial grid.
  * Every Kaftan is tailored to exact measurements via the Custom Order consultation modal.
  */
-export default function KaftanHouse({ onRequestBespoke }) {
+export default function KaftanHouse({ items: propItems, onRequestBespoke }) {
+  const items = propItems && propItems.length ? propItems : KAFTAN_ITEMS;
   const [expandedIdx, setExpandedIdx] = useState(0);
 
   return (
@@ -53,7 +54,7 @@ export default function KaftanHouse({ onRequestBespoke }) {
           transition={{ duration: 0.78, ease: LUXURY_EASE }}
           className="hidden lg:flex gap-2 mt-8 h-[72vh] min-h-[540px] max-h-[700px] w-full"
         >
-          {KAFTAN_ITEMS.map((kaftan, idx) => {
+          {items.map((kaftan, idx) => {
             const isExpanded = idx === expandedIdx;
 
             return (
@@ -152,7 +153,7 @@ export default function KaftanHouse({ onRequestBespoke }) {
 
         {/* MOBILE / TABLET: Crisp 2-Column Editorial Grid — Custom Order Only */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:hidden gap-3 sm:gap-4 mt-6">
-          {KAFTAN_ITEMS.map((kaftan) => (
+          {items.map((kaftan) => (
             <div
               key={kaftan.id}
               className="bg-[#F2EFEA] border border-[#0D0C0B]/15 flex flex-col justify-between"

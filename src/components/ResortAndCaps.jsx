@@ -11,7 +11,14 @@ import {
 import HeadwearOrbit from './HeadwearOrbit';
 import { MaskedHeading, DrawHairline, EditorialRise } from './ShowroomReveal';
 
-export default function ResortAndCaps({ currency, onAddToBag }) {
+export default function ResortAndCaps({
+  currency,
+  headwearItems,
+  streetwearItems = STREETWEAR_DROPS,
+  resortItems,
+  stylingFeature = SIGNATURE_STYLING,
+  onAddToBag,
+}) {
   const [selectedSizes, setSelectedSizes] = useState({});
   const [addedKey, setAddedKey] = useState(null);
   const [flippedFlatlays, setFlippedFlatlays] = useState({});
@@ -24,7 +31,9 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
     setFlippedFlatlays((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const allResortSets = [...RESORT_MORPH_SETS, ...RESORT_EDITS];
+  const allResortSets =
+    resortItems && resortItems.length ? resortItems : [...RESORT_MORPH_SETS, ...RESORT_EDITS];
+  const activeStyling = stylingFeature || SIGNATURE_STYLING;
 
   const handleAddItem = (item, category, refEl) => {
     const size = selectedSizes[item.id] || 'M';
@@ -47,7 +56,7 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
   return (
     <section id="headwear" className="w-full bg-[#F2EFEA] text-[#0D0C0B]">
       {/* PART A: 3D AUTO-ROTATING ORBITAL CAP CAROUSEL */}
-      <HeadwearOrbit currency={currency} onAddToBag={onAddToBag} />
+      <HeadwearOrbit currency={currency} items={headwearItems} onAddToBag={onAddToBag} />
 
       {/* PART B: FRAMELESS STREETWEAR DROPS (6 TRANSPARENT CUTOUTS — 2-COL GRID ON MOBILE!) */}
       <div className="max-w-[1520px] mx-auto px-3.5 sm:px-5 md:px-10 py-12 md:py-22 border-b border-[#0D0C0B]/15">
@@ -69,7 +78,7 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
         <DrawHairline />
 
         <div className="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-3 gap-x-3.5 gap-y-7 sm:gap-x-10 sm:gap-y-12">
-          {STREETWEAR_DROPS.map((item, idx) => {
+          {streetwearItems.map((item, idx) => {
             const currentSize = selectedSizes[item.id] || 'M';
             return (
               <EditorialRise
@@ -272,7 +281,7 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
           <div className="lg:col-span-6 grid grid-cols-2 bg-black">
             <div className="relative min-h-[240px] sm:min-h-[380px] lg:min-h-[540px] overflow-hidden border-r border-white/10">
               <video
-                src={SIGNATURE_STYLING.btsVideo}
+                src={activeStyling.btsVideo}
                 autoPlay
                 loop
                 muted
@@ -286,8 +295,8 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
             <div className="relative min-h-[240px] sm:min-h-[380px] lg:min-h-[540px] overflow-hidden">
               <img
                 ref={ivoryRef}
-                src={SIGNATURE_STYLING.image}
-                alt={SIGNATURE_STYLING.name}
+                src={activeStyling.image}
+                alt={activeStyling.name}
                 nopin="nopin"
                 data-pin-nopin="true"
                 className="w-full h-full object-cover"
@@ -332,18 +341,16 @@ export default function ResortAndCaps({ currency, onAddToBag }) {
 
             <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/15">
               <button
-                onClick={() =>
-                  handleAddItem(SIGNATURE_STYLING, 'Designed & Styled', ivoryRef.current)
-                }
+                onClick={() => handleAddItem(activeStyling, 'Designed & Styled', ivoryRef.current)}
                 className={`h-12 px-6 font-micro text-[10.5px] font-bold transition-colors cursor-pointer ${
-                  addedKey === SIGNATURE_STYLING.id
+                  addedKey === activeStyling.id
                     ? 'bg-[#B92828] text-white'
                     : 'bg-white text-[#0B0A09] hover:bg-[#B92828] hover:text-white'
                 }`}
               >
-                {addedKey === SIGNATURE_STYLING.id
+                {addedKey === activeStyling.id
                   ? 'ADDED TO BAG ✓'
-                  : `ADD IVORY SET · ${formatPrice(SIGNATURE_STYLING.priceGHS, currency)}`}
+                  : `ADD IVORY SET · ${formatPrice(activeStyling.priceGHS, currency)}`}
               </button>
 
               <a
